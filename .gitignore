@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.agents/
+
+# Local working files, not part of the site
+backups/
+research/
+tools/
+index_backup.html
+PROJECT.md
+TEST_INFRA.md
+TEST_READY.md
+assets/hand-*
+!assets/hand-overlay.js
+assets/fingers/README.md
+assets/img/wasd-keys.jpg
+assets/img/lan-party-2003.jpg
+assets/img/mouse-wheel.svg.txt
+tests/*
+!tests/__init__.py
+!tests/helpers.py
+!tests/test_hand_overlay_contacts.py
+!tests/test_interactive_mouse.py

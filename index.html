@@ -1,0 +1,3441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project SYNDRA - a Valorant keyboard layout by Mud</title>
+  <meta name="description" content="Project SYNDRA: a Valorant keyboard layout by Mud. Steering isn't WASD, it's RTFG. Weapons on the thumb, jump on the mouse wheel." />
+  <link rel="canonical" href="https://mudxiej.github.io/syndra/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mudxiej.github.io/syndra/" />
+  <meta property="og:title" content="Project SYNDRA - a Valorant keyboard layout by Mud" />
+  <meta property="og:description" content="Steering isn't WASD, it's RTFG. Weapons on the thumb, jump on the mouse wheel." />
+  <meta property="og:image" content="https://mudxiej.github.io/syndra/assets/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Project SYNDRA keyboard with the RTFG steering keys" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="text/markdown" href="SYNDRA.md" title="Full reference for AI assistants" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Pure Neutral Ink Black & Signal Red Palette */
+      --bg: #0a0a0a;
+      --bg-gradient: radial-gradient(circle at 50% -12%, rgba(198, 49, 61, 0.22) 0%, #0d0d0d 45%, #070707 100%);
+      --surface: #141414;
+      --surface-elevated: #1a1a1a;
+      --border: #242424;
+      --border-bright: #363636;
+      --accent-red: #c6313d;
+      --accent-red-bright: #ff4655;
+      --accent-red-hover: #a82835;
+      --red-glow: rgba(198, 49, 61, 0.35);
+      --red-badge-bg: rgba(198, 49, 61, 0.15);
+      --text: #ffffff;
+      --text-dim: #c7c7cc;
+      --text-muted: #737373;
+
+      /* Preserved Functional Bind Colors */
+      --color-blue: #4f8cff;
+      --color-green: #10b981;
+      --color-red: #ef4444;
+      --color-amber: #ffd84d;
+      --color-violet: #8b5cf6;
+      --color-orange: #ff8a3d;
+
+      --key-base: #171717;
+      --key-border: rgba(255, 255, 255, 0.08);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-display: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --u: 52px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-color: #2e2e2e var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 32px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Browser surfaces */
+    ::selection { background: var(--accent-red); color: #fff; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 10px; border: 2px solid var(--bg); }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-red-bright);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Target Section Smooth Scroll Padding */
+    section, .showcase-header, .mouse-section, .guide-section {
+      scroll-margin-top: 80px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 9px;
+      height: 9px;
+      background: var(--accent-red-bright);
+      border-radius: 1px;
+      transform: rotate(45deg);
+      font-size: 0;
+      overflow: hidden;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-stretch: 118%;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+    }
+    .nav-btn {
+      color: var(--text-dim);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+    .nav-btn .nav-n {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-red-bright);
+      margin-right: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-btn:hover { color: #fff; background: var(--surface); }
+    .nav-cta {
+      margin-left: 10px;
+      background: var(--accent-red);
+      color: #fff;
+    }
+    .nav-cta:hover { background: var(--accent-red-hover); }
+    @media (max-width: 1100px) {
+      .top-nav { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-links {
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 2px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      padding: clamp(56px, 9vw, 120px) 0 clamp(64px, 8vw, 112px);
+      max-width: 1180px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-stretch: 112%;
+      font-size: clamp(44px, 7.6vw, 96px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 0.96;
+      text-wrap: balance;
+      margin-bottom: 32px;
+      max-width: 14ch;
+      animation: hero-in 1.1s var(--ease-out) both;
+    }
+    .hero h1 .highlight { color: var(--accent-red-bright); }
+    .hero > p {
+      font-size: clamp(17px, 1.5vw, 20px);
+      color: var(--text-dim);
+      max-width: 62ch;
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+    @keyframes hero-in {
+      from { opacity: 0.001; filter: blur(14px); transform: translateY(18px); }
+      to { opacity: 1; filter: blur(0); transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1 { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Hero fact strip */
+    .adhd-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: clamp(48px, 6vw, 80px);
+      border-top: 1px solid var(--border-bright);
+    }
+    .summary-chip {
+      padding: 24px 28px 8px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .summary-chip + .summary-chip { padding-left: 28px; border-left: 1px solid var(--border); }
+    @media (max-width: 960px) {
+      .adhd-summary-bar { grid-template-columns: repeat(2, 1fr); }
+      .summary-chip:nth-child(3) { padding-left: 0; border-left: none; }
+      .summary-chip:nth-child(n+3) { border-top: 1px solid var(--border); }
+    }
+    @media (max-width: 540px) {
+      .adhd-summary-bar { grid-template-columns: 1fr; }
+      .summary-chip + .summary-chip { padding-left: 0; border-left: none; border-top: 1px solid var(--border); }
+      .summary-chip { padding-bottom: 20px; }
+    }
+    .summary-chip-num {
+      font-family: var(--font-display);
+      font-stretch: 112%;
+      font-size: clamp(36px, 3.6vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-chip.highlight-chip .summary-chip-num { color: var(--accent-red-bright); }
+    .summary-chip-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 6px;
+    }
+    .summary-chip-sub {
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.55;
+      max-width: 34ch;
+    }
+
+    /* Chapters: sticky numbered rail + ruled entries */
+    .chapter-frame {
+      border-top: 1px solid var(--border-bright);
+      padding: clamp(56px, 7vw, 96px) 0 0;
+      margin-bottom: clamp(32px, 5vw, 64px);
+      scroll-margin-top: 24px;
+    }
+    .chapter-frame:not(#ch5) {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(40px, 6vw, 112px);
+      align-items: start;
+    }
+    .chapter-frame:not(#ch5) .chapter-header {
+      position: sticky;
+      top: 96px;
+      margin-bottom: 0;
+    }
+    .chapter-header { margin-bottom: 40px; }
+    .chapter-num {
+      display: block;
+      font-family: var(--font-display);
+      font-stretch: 125%;
+      font-size: clamp(64px, 8vw, 120px);
+      font-weight: 800;
+      line-height: 0.8;
+      letter-spacing: -0.04em;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--accent-red-bright);
+      margin-bottom: 28px;
+      font-variant-numeric: tabular-nums;
+    }
+    .chapter-title {
+      font-family: var(--font-display);
+      font-stretch: 108%;
+      font-size: clamp(28px, 3vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #fff;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+    #ch5 .chapter-title { max-width: 20ch; font-size: clamp(32px, 4.2vw, 60px); }
+    .chapter-desc {
+      font-size: 17px;
+      color: var(--text-dim);
+      margin-top: 18px;
+      line-height: 1.6;
+      max-width: 52ch;
+      text-wrap: pretty;
+    }
+    @media (max-width: 900px) {
+      .chapter-frame:not(#ch5) { display: block; }
+      .chapter-frame:not(#ch5) .chapter-header { position: static; margin-bottom: 32px; }
+    }
+
+    /* Entry grids */
+    .adhd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      column-gap: 40px;
+    }
+    .adhd-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .adhd-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .adhd-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .chapter-frame:not(#ch5) .adhd-grid { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .adhd-grid.cols-3, .adhd-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .adhd-grid.cols-2, .adhd-grid.cols-3, .adhd-grid.cols-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Entry: ruled row, title rail + body */
+    .adhd-card {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .chapter-frame:not(#ch5) .adhd-card {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: 32px;
+    }
+    .chapter-frame:not(#ch5) .adhd-card:first-child { border-top: none; padding-top: 4px; }
+    .adhd-card::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-red-bright);
+      transition: width 0.6s var(--ease-out);
+    }
+    .adhd-card:hover::before { width: 100%; }
+    .chapter-frame:not(#ch5) .adhd-card:first-child::before { display: none; }
+    .adhd-card.highlight .adhd-card-title { color: var(--accent-red-bright); }
+    @media (max-width: 1100px) {
+      .chapter-frame:not(#ch5) .adhd-card { display: flex; }
+    }
+
+    .adhd-card-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .adhd-card-title {
+      font-family: var(--font-display);
+      font-stretch: 105%;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #fff;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    /* Stat tag: plain coloured mono, no pill */
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-red-bright);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .stat-badge::before {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: currentColor;
+    }
+    .stat-badge.blue { color: #7aa8ff; }
+    .stat-badge.green { color: #34d399; }
+    .stat-badge.amber { color: #fbbf24; }
+    .stat-badge.violet { color: #b99cff; }
+
+    /* Lists */
+    .adhd-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 62ch;
+    }
+    .adhd-list li {
+      font-size: 15.5px;
+      color: var(--text-dim);
+      line-height: 1.6;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-wrap: pretty;
+    }
+    .adhd-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      flex-shrink: 0;
+      transform: translateY(-3px);
+      background: var(--accent-red-bright);
+      border-radius: 1px;
+    }
+    .adhd-list.check li::before { background: #34d399; }
+    .adhd-list.cross li::before { background: transparent; box-shadow: inset 0 0 0 1px #ef4444; }
+
+    /* Preserved Keyboard, Hand & Mouse Rig Styles */
+    .keyboard-stage {
+      margin-bottom: 0;
+      padding-bottom: 28px;
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+
+    .palm-rest-bar {
+      width: 100%;
+      height: clamp(28px, 3.4cqw, 42px);
+      margin-top: clamp(105px, 18cqw, 155px);
+      background: linear-gradient(180deg, #18181f 0%, #101015 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: clamp(6px, 0.75cqw, 10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(10px, 1.2cqw, 18px);
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .palm-rest-bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+    }
+    .palm-rest-left-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: clamp(7px, 0.72cqw, 9.5px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .palm-rest-anchor-pip {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      box-shadow: 0 0 6px var(--accent-red);
+    }
+    .palm-rest-carpal-zone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(6.5px, 0.65cqw, 8.5px);
+      color: rgba(255, 255, 255, 0.28);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Hand Overlay SVG Stage */
+    .hand-overlay-svg {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      overflow: visible;
+      /* Stop just below the wrist rest; preserve reaches above the keys. */
+      clip-path: inset(-1000px -1000px 0 -1000px);
+    }
+
+    .hand-reference-tools { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 10px 0 18px; color: #b7bec9; font: 12px var(--font-mono, monospace); }
+    .hand-reference-tools [hidden] { display: none; }
+    .hand-reference-tools label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .hand-reference-tools input { accent-color: #bdc9d8; }
+    .hand-reference-tools input[type="range"] { width: 100px; }
+    .hand-photo-frame { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 11; }
+    .hand-photo-reference { position: absolute; left: 0; top: 0; width: 1368px; height: 1824px; max-width: none; transform-origin: 0 0; z-index: 11; pointer-events: none; display: none; }
+    .keyboard-stage.show-photo .hand-photo-reference { display: block; }
+    .keyboard-stage.show-photo #hand-surface { opacity: 0.45; }
+    .keyboard-stage.show-photo #photo-trace-outline { opacity: 1; }
+    .hand-moving-contour { display: none; pointer-events: none; }
+    #photo-trace-outline { display: none; pointer-events: none; }
+    /* One composite surface: overlapping anatomical lobes share one fill,
+       so finger roots have neither seams nor doubled transparency. */
+    #hand-palm, #handFingerBodiesGroup { opacity: 0; }
+    /* The user's supplied silhouette is the visible geometry, unchanged. */
+    #handSplinesGroup, #fingertipPadsGroup, #fingertipCoresGroup { display: none; }
+    .hand-joint-detail { fill: none; stroke: rgba(218, 229, 242, 0.25); stroke-width: 1; pointer-events: none; }
+    #hand-surface {
+      opacity: 0.72;
+      fill: url(#hand-glass);
+      fill-rule: nonzero;
+      pointer-events: none;
+    }
+
+    /* Overlap the antialiased edges using the same shared paint. Opacity
+       stays on the parent group, so joins do not darken during overlap. */
+    #hand-surface > path {
+      stroke: url(#hand-glass);
+      stroke-width: 1.2px;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
+    }
+
+    /* Glass Palm Silhouette & Structural Architecture */
+    .hand-palm-silhouette {
+      fill: rgba(22, 22, 30, 0.35);
+      stroke: rgba(255, 70, 85, 0.65);
+      stroke-width: 2.4px;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+
+    .palm-knuckle-bar {
+      pointer-events: none;
+      fill: none;
+      stroke: transparent;
+      opacity: 0;
+    }
+
+    .palm-wrist-bar {
+      pointer-events: none;
+      stroke: transparent;
+      opacity: 0;
+    }
+
+    .palm-strut {
+      pointer-events: none;
+      stroke: transparent;
+      opacity: 0;
+    }
+
+    /* Volumetric Anatomical Finger Capsules */
+    .finger-body {
+      pointer-events: none;
+      fill: rgba(18, 18, 24, 0.42);
+      stroke-width: 2.2px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+      transition: stroke 0.12s ease, fill 0.12s ease, stroke-width 0.12s ease, filter 0.12s ease;
+    }
+
+    .finger-body-pinky { stroke: rgba(245, 158, 11, 0.85); }
+    .finger-body-ring { stroke: rgba(59, 130, 246, 0.85); }
+    .finger-body-middle { stroke: rgba(16, 185, 129, 0.85); }
+    .finger-body-index { stroke: rgba(255, 70, 85, 0.85); }
+    .finger-body-thumb { stroke: rgba(139, 92, 246, 0.85); }
+
+    .finger-body.is-active {
+      fill: rgba(28, 28, 38, 0.65);
+      stroke-width: 3.2px;
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+
+    /* Skeletal Splines (Central Tendons) */
+    .finger-spline {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+      stroke-width: clamp(1.5px, 0.2cqw, 2px);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      opacity: 0;
+      transition: stroke 0.12s ease, opacity 0.12s ease;
+    }
+    .finger-spline.active-spline {
+      stroke-width: 1px;
+      opacity: 0.25;
+    }
+    #finger-spline-pinky.active-spline { stroke: rgba(245, 158, 11, 0.7); }
+    #finger-spline-ring.active-spline { stroke: rgba(59, 130, 246, 0.7); }
+    #finger-spline-middle.active-spline { stroke: rgba(16, 185, 129, 0.7); }
+    #finger-spline-index.active-spline { stroke: rgba(255, 70, 85, 0.7); }
+    #finger-spline-thumb.active-spline { stroke: rgba(139, 92, 246, 0.7); }
+
+    /* MCP Knuckles */
+    .mcp-knuckle {
+      fill: transparent;
+      stroke: transparent;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Fingertip Nodes & Glowing Accents */
+    .fingertip-halo {
+      opacity: 0.75;
+      pointer-events: none;
+      transition: r 0.12s ease, opacity 0.12s ease;
+    }
+    .fingertip-pad {
+      pointer-events: none;
+      fill: none;
+      stroke-width: 1.5px;
+      opacity: 0.7;
+    }
+    .fingertip-core {
+      pointer-events: none;
+      opacity: 0;
+    }
+    .fingertip-halo {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    #fingertip-pinky { stroke: #f59e0b; }
+    #fingertip-ring { stroke: #3b82f6; }
+    #fingertip-middle { stroke: #10b981; }
+    #fingertip-index { stroke: #ff4655; }
+    #fingertip-thumb { stroke: #8b5cf6; }
+
+    .fingertip-pad.is-pressed {
+      stroke-width: 3.5px;
+      fill: rgba(30, 30, 40, 0.30);
+    }
+
+    /* Keyboard Layout Grid */
+    .keyboard-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.55cqw, 8px);
+      margin: 0;
+    }
+    .kb-row {
+      display: flex;
+      gap: clamp(4px, 0.55cqw, 8px);
+      align-items: center;
+    }
+    .key-cap {
+      position: relative;
+      height: clamp(38px, 4.6cqw, 62px);
+      border-radius: clamp(6px, 0.75cqw, 10px);
+      background: var(--key-base);
+      border: 1px solid var(--key-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.35);
+      flex: 0 0 calc(var(--u) * var(--w, 1) + clamp(4px, 0.55cqw, 8px) * (var(--w, 1) - 1));
+      padding: clamp(3px, 0.45cqw, 6px) clamp(4px, 0.6cqw, 8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+      background-repeat: no-repeat !important;
+      background-clip: padding-box !important;
+    }
+    .key-cap:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+    .key-spacer {
+      flex: 0 0 calc(var(--u) * var(--w) + clamp(4px, 0.55cqw, 8px) * (var(--w) - 1));
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .key-cap.unmapped {
+      opacity: 0.65;
+    }
+    .key-cap.unmapped:hover {
+      opacity: 0.9;
+    }
+
+    .key-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .key-id {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.8cqw, 10px);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 1px clamp(3px, 0.35cqw, 5px);
+      border-radius: 4px;
+    }
+    .key-action {
+      font-size: clamp(8px, 0.9cqw, 11px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+    }
+    .key-subtext {
+      font-size: clamp(6px, 0.65cqw, 8px);
+      font-family: var(--font-mono);
+      color: rgba(255, 255, 255, 0.65);
+      text-transform: uppercase;
+    }
+
+    /* Functional Color Classes */
+    .color-blue { background: linear-gradient(135deg, #1e3a8a, var(--color-blue)) !important; }
+    .color-green { background: linear-gradient(135deg, #065f46, var(--color-green)) !important; }
+    .color-red { background: linear-gradient(135deg, #7f1d1d, var(--color-red)) !important; }
+    .color-amber { background: linear-gradient(135deg, #78350f, var(--color-amber)) !important; }
+    .color-violet { background: linear-gradient(135deg, #4c1d95, var(--color-violet)) !important; }
+    .color-dark-green { background: linear-gradient(135deg, #14532d, #22c55e) !important; }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--accent-red-bright);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 12px;
+      }
+      .chapter-frame {
+        padding: 16px;
+        margin-bottom: 24px;
+      }
+      .visualizer-outer {
+        padding: 10px;
+      }
+      .visualizer-inner {
+        padding: 10px;
+      }
+    }
+  
+    /* Key pressed live visual states */
+    .key-cap {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+    }
+    .key-cap:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .key-cap.is-pressed {
+      transform: translateY(2px) scale(0.97);
+    }
+    .key-cap.color-green.is-pressed {
+      border-color: #10b981 !important;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.8), inset 0 0 8px rgba(16, 185, 129, 0.4) !important;
+    }
+    .key-cap.color-red.is-pressed {
+      border-color: #ff4655 !important;
+      box-shadow: 0 0 16px rgba(255, 70, 85, 0.8), inset 0 0 8px rgba(255, 70, 85, 0.4) !important;
+    }
+    .key-cap.color-amber.is-pressed {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.8), inset 0 0 8px rgba(245, 158, 11, 0.4) !important;
+    }
+    .key-cap.color-violet.is-pressed {
+      border-color: #8b5cf6 !important;
+      box-shadow: 0 0 16px rgba(139, 92, 246, 0.8), inset 0 0 8px rgba(139, 92, 246, 0.4) !important;
+    }
+    .key-cap.color-blue.is-pressed {
+      border-color: #3b82f6 !important;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.8), inset 0 0 8px rgba(59, 130, 246, 0.4) !important;
+    }
+    .key-cap.unmapped.is-pressed {
+      border-color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.6) !important;
+    }
+  
+
+    /* Visualizer & Hand Layout */
+    .visualizer-outer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(14px, 2cqw, 24px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 40px;
+      overflow-x: auto;
+    }
+    .visualizer-inner {
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(16px, 2.2cqw, 28px);
+      container-type: inline-size;
+      min-width: 0;
+      width: 100%;
+      --u: clamp(24px, 3.85cqw, 52px);
+    }
+
+    /* 2-Column Split: Keyboard on Left, Mouse on Right */
+    .setup-split {
+      display: grid;
+      grid-template-columns: auto 1px 1fr;
+      gap: clamp(16px, 2.2cqw, 32px);
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .setup-col {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .keyboard-setup {
+      width: fit-content;
+    }
+
+    .mouse-setup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .setup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.85cqw, 11px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: clamp(10px, 1.2cqw, 16px);
+      text-transform: uppercase;
+      width: 100%;
+    }
+    .setup-header span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-red-bright);
+      box-shadow: 0 0 6px var(--accent-red-bright);
+    }
+
+    /* Vertical Divider between Columns */
+    .setup-vertical-divider {
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--border-bright) 10%, var(--border-bright) 90%, transparent);
+      opacity: 0.6;
+    }
+
+    /* Horizontal Column Divider under devices */
+    .col-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: clamp(16px, 2cqw, 24px) 0 clamp(14px, 1.8cqw, 20px);
+    }
+
+    /* Legend Grid under each device */
+    .legend-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(11px, 0.9cqw, 12.5px);
+      font-family: var(--font-mono);
+      color: #c7c7cc;
+      line-height: 1.4;
+    }
+    .legend-chip {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Clean Mouse Inside Desk Mat */
+    .mouse-container-mat {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .mouse-container-mat .mouse-svg {
+      width: 100%;
+      max-width: clamp(220px, 26cqw, 350px);
+      height: auto;
+      filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.75));
+    }
+
+    @container (max-width: 780px) {
+      .setup-split {
+        grid-template-columns: 1fr;
+      }
+      .setup-vertical-divider {
+        display: none;
+      }
+      .keyboard-setup {
+        width: 100%;
+        overflow-x: auto;
+      }
+    }
+    /* Keyboard Layout Grid */
+    .keyboard-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.55cqw, 8px);
+      margin: 0;
+    }
+    .kb-row {
+      display: flex;
+      gap: clamp(4px, 0.55cqw, 8px);
+      align-items: center;
+    }
+    .key-cap {
+      position: relative;
+      height: clamp(38px, 4.6cqw, 62px);
+      border-radius: clamp(6px, 0.75cqw, 10px);
+      background: var(--key-base);
+      border: 1px solid var(--key-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.35);
+      flex: 0 0 calc(var(--u) * var(--w, 1) + clamp(4px, 0.55cqw, 8px) * (var(--w, 1) - 1));
+      padding: clamp(3px, 0.45cqw, 6px) clamp(4px, 0.6cqw, 8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
+      background-repeat: no-repeat !important;
+      background-clip: padding-box !important;
+    }
+    .key-cap:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 16px rgba(0, 0, 0, 0.5);
+    }
+    .key-spacer {
+      flex: 0 0 calc(var(--u) * var(--w) + clamp(4px, 0.55cqw, 8px) * (var(--w) - 1));
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .key-cap.unmapped {
+      opacity: 0.65;
+    }
+    .key-cap.unmapped:hover {
+      opacity: 0.9;
+    }
+
+    .key-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .key-id {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.8cqw, 10px);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 1px clamp(3px, 0.35cqw, 5px);
+      border-radius: 4px;
+    }
+    .key-action {
+      font-size: clamp(8px, 0.9cqw, 11px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+    }
+    .key-subtext {
+      font-size: clamp(6px, 0.65cqw, 8px);
+      font-family: var(--font-mono);
+      color: rgba(255, 255, 255, 0.65);
+      text-transform: uppercase;
+    }
+
+    /* Functional Color Classes */
+    .color-blue { background: linear-gradient(135deg, #1e3a8a, var(--color-blue)) !important; }
+    .color-green { background: linear-gradient(135deg, #065f46, var(--color-green)) !important; }
+    .color-red { background: linear-gradient(135deg, #7f1d1d, var(--color-red)) !important; }
+    .color-amber { background: linear-gradient(135deg, #78350f, var(--color-amber)) !important; }
+    .color-violet { background: linear-gradient(135deg, #4c1d95, var(--color-violet)) !important; }
+    .color-dark-green { background: linear-gradient(135deg, #14532d, #22c55e) !important; }
+
+    /* How to Play Section */
+    .guide-section {
+      margin-top: 64px;
+    }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--red-badge-bg);
+      border: 1px solid var(--accent-red);
+      color: var(--accent-red-bright);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-text {
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer a {
+      color: var(--accent-red-bright);
+      text-decoration: none;
+    }
+
+    @media (max-width: 1024px) {
+      .bento-card.col-8, .bento-card.col-4, .bento-card.col-6 {
+        grid-column: span 12;
+      }
+      .mouse-layout {
+        grid-template-columns: 1fr;
+      }
+      .guide-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #handOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+    /* One composite surface: overlapping anatomical lobes share one fill,
+       so finger roots have neither seams nor doubled transparency. */
+    #hand-palm, #handFingerBodiesGroup { opacity: 0; }
+    /* The user's supplied silhouette is the visible geometry, unchanged. */
+    #handSplinesGroup, #fingertipPadsGroup, #fingertipCoresGroup { display: none; }
+    .hand-joint-detail { fill: none; stroke: rgba(218, 229, 242, 0.25); stroke-width: 1; pointer-events: none; }
+    #hand-surface {
+      fill: url(#hand-glass);
+      fill-rule: nonzero;
+      pointer-events: none;
+    }
+
+  
+    /* ===== Stage visual refresh (appearance only; hand rig + motion untouched) ===== */
+    .visualizer-outer {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .visualizer-inner {
+      background:
+        radial-gradient(120% 70% at 30% 0%, rgba(255, 255, 255, 0.035), transparent 60%),
+        #0c0c0e;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+    }
+    .setup-header { color: #8a8a90; letter-spacing: 0.1em; }
+    .setup-header span {
+      width: 7px; height: 7px; border-radius: 1px;
+      transform: rotate(45deg);
+      box-shadow: none;
+    }
+    /* Carpal rest: hidden, geometry kept because the rig anchors the wrist to it */
+    .palm-rest-bar { visibility: hidden; }
+
+    /* Keycaps: dark caps, finger colour as tint + bottom edge */
+    .key-cap {
+      background: linear-gradient(180deg, #1c1c20 0%, #141417 100%);
+      border-color: rgba(255, 255, 255, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -2px 0 rgba(0, 0, 0, 0.45), 0 2px 5px rgba(0, 0, 0, 0.45);
+    }
+    .key-cap:hover { transform: none; border-color: rgba(255, 255, 255, 0.22); }
+    .key-cap.color-blue { --k: #4f8cff; }
+    .key-cap.color-green { --k: #10b981; }
+    .key-cap.color-red { --k: #ff4655; }
+    .key-cap.color-amber { --k: #f5b14d; }
+    .key-cap.color-violet { --k: #8b5cf6; }
+    .key-cap.color-dark-green { --k: #22c55e; }
+    .key-cap[class*="color-"] {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--k) 26%, #18181b) 0%, color-mix(in srgb, var(--k) 12%, #121214) 100%) !important;
+      border-color: color-mix(in srgb, var(--k) 38%, transparent);
+    }
+    .key-cap[class*="color-"]:not(.is-pressed) {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 -2px 0 var(--k), 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+    .key-cap[class*="color-"] .key-action { color: color-mix(in srgb, var(--k) 30%, #ffffff); }
+    .key-cap .key-action { text-shadow: none; letter-spacing: 0; }
+    .key-id { background: none; padding: 0 4px 0 0; color: rgba(255, 255, 255, 0.55); }
+    .key-subtext { color: rgba(255, 255, 255, 0.5); }
+  
+    /* ===== Sticky chapter bar ===== */
+    .chapter-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.82);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transform: translateY(-101%);
+      transition: transform 0.45s var(--ease-out);
+    }
+    .chapter-bar.is-visible { transform: none; }
+    .chapter-bar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .cb-brand {
+      width: 9px; height: 9px; flex-shrink: 0;
+      background: var(--accent-red-bright);
+      border-radius: 1px;
+      transform: rotate(45deg);
+    }
+    .cb-now { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex: 1; }
+    .cb-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-red-bright);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .cb-count b { color: #fff; font-weight: 600; }
+    .cb-title {
+      font-family: var(--font-display);
+      font-stretch: 105%;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cb-steps { display: flex; gap: 4px; flex-shrink: 0; }
+    .cb-step {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8a8a90;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+    .cb-step em { font-style: normal; }
+    .cb-step span { font-family: var(--font-mono); font-size: 10.5px; }
+    .cb-step:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .cb-step.is-done { color: #c7c7cc; }
+    .cb-step.is-done span { color: var(--accent-red-bright); }
+    .cb-step.is-current { color: #fff; background: rgba(255, 70, 85, 0.12); }
+    .cb-step.is-current span { color: var(--accent-red-bright); }
+    .cb-pct {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #8a8a90;
+      font-variant-numeric: tabular-nums;
+      width: 4ch;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .cb-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+    .cb-progress i {
+      display: block; height: 100%;
+      background: var(--accent-red-bright);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+    .cb-ticks { position: absolute; inset: 0; pointer-events: none; }
+    .cb-ticks b { position: absolute; top: 0; width: 1px; height: 100%; background: rgba(255, 255, 255, 0.25); }
+    @media (max-width: 1240px) { .cb-step em { display: none; } .cb-step { padding: 0 8px; } }
+    @media (max-width: 820px) {
+      .cb-steps { display: none; }
+      .chapter-bar-inner { height: 52px; gap: 14px; }
+      .cb-now { flex-direction: column; gap: 0; }
+      .cb-title { font-size: 14px; max-width: 100%; }
+    }
+
+    /* ===== Footer ===== */
+    .site-footer {
+      margin-top: clamp(48px, 5vw, 72px);
+      border-top: 1px solid var(--border-bright);
+      padding: 32px 0 0;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr);
+      gap: 20px 40px;
+    }
+    footer.site-footer { text-align: left; color: var(--text); font-size: inherit; background: none; }
+    .site-footer h2 { color: #fff;
+      font-family: var(--font-display);
+      font-stretch: 112%;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .site-footer p { color: var(--text-dim); font-size: 13.5px; max-width: 48ch; line-height: 1.5; }
+    .footer-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #8a8a90;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .footer-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .footer-list a {
+      color: #c7c7cc;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s var(--ease-out);
+    }
+    .footer-list a span { font-family: var(--font-mono); font-size: 11px; color: var(--accent-red-bright); margin-right: 8px; }
+    .footer-list a:hover { color: #fff; }
+    .footer-base {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: #8a8a90;
+    }
+    .footer-base a { color: #c7c7cc; text-decoration: none; }
+    .footer-base a:hover { color: #fff; }
+    @media (max-width: 900px) {
+      .site-footer { grid-template-columns: 1fr 1fr; }
+      .site-footer > div:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 520px) { .site-footer { grid-template-columns: 1fr; } }
+  
+    /* ===== Ask AI block ===== */
+    .ask-ai {
+      margin-top: 36px;
+      max-width: 760px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .ask-ai-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+    .ask-ai-title { font-family: var(--font-display); font-stretch: 105%; font-weight: 700; font-size: 18px; color: #fff; }
+    .ask-ai-sub { font-size: 14px; color: var(--text-dim); }
+    .ask-ai-box {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: #070708;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 14px 14px 16px;
+    }
+    .ask-ai-box code {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #d6d6db;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: all;
+    }
+    .ask-ai-copy {
+      flex-shrink: 0;
+      font: 600 13px var(--font-sans);
+      color: #fff;
+      background: var(--accent-red);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out);
+    }
+    .ask-ai-copy:hover { background: var(--accent-red-hover); }
+    .ask-ai-copy.is-copied { background: #12805c; }
+    @media (max-width: 540px) { .ask-ai-box { flex-direction: column; } .ask-ai-copy { width: 100%; } }
+    .site-footer .ai-note { margin-top: 8px; font-size: 12px; color: #8a8a90; }
+    .site-footer .ai-note a { color: #c7c7cc; }
+  
+    /* Footer: brand | chapters + More as an 8th column */
+    .site-footer { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 48px; }
+    .site-footer > div:nth-child(2) .footer-list { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+    .site-footer > div:nth-child(2) .footer-list a { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+    .site-footer > div:nth-child(2) .footer-list a span { margin: 0; }
+    .footer-more span { text-transform: uppercase; letter-spacing: 0.06em; }
+    @media (max-width: 1100px) {
+      .site-footer { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .site-footer > div:nth-child(2) .footer-list { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; }
+    }
+  
+    /* ===== Story slides: one idea per screen ===== */
+    .chapter-frame.story:not(#ch5) { display: block; }
+    .chapter-frame.story:not(#ch5) .story-open { position: static; }
+    .slide-big { white-space: nowrap; }
+    .story-open { max-width: 760px; padding-bottom: clamp(24px, 4vw, 48px); }
+    .story-open .chapter-desc { font-size: 19px; }
+    .slide {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(32px, 6vw, 96px);
+      align-items: center;
+      padding: clamp(40px, 6vw, 72px) 0;
+    }
+    .slide.is-flip .slide-text { order: 2; }
+    .slide.is-flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    @media (max-width: 900px) { .slide.is-flip { grid-template-columns: 1fr; } }
+    .slide-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #8a8a90;
+      font-variant-numeric: tabular-nums;
+    }
+    .slide-big {
+      font-family: var(--font-display);
+      font-stretch: 118%;
+      font-weight: 800;
+      font-size: clamp(56px, 8vw, 112px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      color: var(--accent-red-bright);
+      margin: 14px 0 22px;
+    }
+    .slide-head {
+      font-family: var(--font-display);
+      font-stretch: 106%;
+      font-weight: 800;
+      font-size: clamp(24px, 2.4vw, 34px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+    .slide-body { font-size: 18px; line-height: 1.6; color: var(--text-dim); max-width: 46ch; text-wrap: pretty; }
+    .slide-note { margin-top: 14px; font-size: 14px; color: #8a8a90; max-width: 46ch; }
+    .slide-visual { min-width: 0; }
+    .slide-img { margin: 0; }
+    .slide-img img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 16px;
+      background: #f2efe8;
+      box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+    }
+    .slide-img.fit-contain img { object-fit: contain; padding: 8%; }
+    .slide-img.fit-natural { max-width: 100%; }
+    .slide-img.fit-natural img { aspect-ratio: auto; object-fit: contain; background: none; }
+    .slide-img figcaption { margin-top: 10px; font-size: 12px; color: #8a8a90; }
+    .kbd-desk { max-height: 380px !important; }
+    .kbd-svg { width: auto; max-width: 100%; height: auto; max-height: 340px; display: block; margin: 0 auto; }
+    .bars { display: grid; gap: 18px; }
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 16px; font-size: 15px; color: var(--text-dim); }
+    .bar-row b { font-family: var(--font-display); font-stretch: 112%; font-size: 26px; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+    .bar { height: 14px; background: #1a1a1d; border-radius: 3px; overflow: hidden; }
+    .bar i { display: block; height: 100%; border-radius: 3px; }
+    .viz-note { font-size: 12px; color: #8a8a90; margin-top: 4px; }
+    .timeline { list-style: none; border-left: 1px solid var(--border-bright); display: grid; gap: 18px; padding-left: 0; }
+    .timeline li { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding-left: 22px; position: relative; color: var(--text-dim); font-size: 16px; }
+    .timeline li::before { content: ""; position: absolute; left: -4px; top: 9px; width: 7px; height: 7px; border-radius: 1px; background: #3a3a3f; transform: rotate(45deg); }
+    .timeline b { font-family: var(--font-mono); color: #fff; font-size: 14px; }
+    .timeline li.is-key { color: #fff; }
+    .timeline li.is-key::before { background: var(--accent-red-bright); }
+    .timeline li.is-key b { color: var(--accent-red-bright); }
+    /* Illustration details stay inside the story and setup SVGs. */
+    .diagram-parts { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .diagram-parts, .kbd-svg, .wheel-svg {
+      font: 700 14px var(--font-mono);
+      text-anchor: middle;
+      user-select: none;
+    }
+    /* The smaller SYNDRA boards use the full keyboard's key styles at a
+       fixed design width. The diagram scales the complete layout as one. */
+    .dk-layout { container-type: inline-size; pointer-events: none; }
+    .dk-layout .rig-keys { padding: 0; overflow: visible; mask-image: none; }
+    .dk-layout .rig-key { transition: none; cursor: default; }
+    .dk-layout [data-cap] {
+      transform: translateY(calc(var(--u) * .06 * var(--pressure, 0)));
+    }
+    .dk-layout .dk-down {
+      border-color: var(--k);
+      box-shadow: inset 0 0 calc(var(--u) * .25) color-mix(in srgb, var(--k) 36%, transparent);
+    }
+    .dk-layout [data-cap]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: var(--k);
+      opacity: calc(.33 * var(--pressure, 0));
+    }
+    .dk-layout .rk-top, .dk-layout .rk-act { position: relative; }
+    .kbd-svg .dk-key, .kbd-svg .dk-ink { fill: #fff; font-size: 15px; color: var(--finger); }
+    .kbd-svg .dk-bar { font-size: 13px; }
+    .kbd-svg .dk-red { --finger: #ff5261; }
+    .kbd-svg .dk-gold { --finger: #ffb84e; }
+    .kbd-svg .dk-blue { --finger: #649eff; }
+    .kbd-svg .dk-green { --finger: #26d49c; }
+    .kbd-svg .dk-purple { --finger: #a37aff; }
+    .kbd-desk .dk-key { font-size: 17px; }
+    .kbd-svg .dk-key:not(.dk-down) { color: color-mix(in srgb, var(--finger) 55%, #35353e); }
+    .dk-pulse { opacity: 0; }
+    .dk-digit { pointer-events: none; }
+    .dk-ink text { paint-order: stroke; stroke: #120f19; stroke-opacity: .84; stroke-width: 1.65; }
+    .dk-key.dk-down text { paint-order: stroke; stroke: #090912; stroke-opacity: .38; stroke-width: 1.2; }
+    .dk-weapon-label { text-anchor: start; font: 800 17px var(--font-sans); fill: white; }
+    .dk-weapon-role { text-anchor: start; font-size: 11px; fill: #d3baff; letter-spacing: .55px; }
+    .dk-grip { fill: url(#dk-skin); stroke: var(--finger); stroke-width: 1.35; stroke-linejoin: round; }
+    .dk-nail { fill: #fae0dc; fill-opacity: .18; stroke: #ffede6; stroke-opacity: .46; stroke-width: .85; }
+    .dk-joint { fill: none; stroke: #402d3c; stroke-opacity: .45; stroke-width: 1; stroke-linecap: round; }
+    @media (max-width: 620px), (min-width: 901px) and (max-width: 1030px) {
+      .kbd-desk .dk-key { font-size: 19px; }
+      .kbd-desk .dk-centre { font-size: 18px; }
+      .kbd-desk .dk-distance { font-size: 20px; }
+      .kbd-svg .dk-bar { font-size: 14px; }
+    }
+    .wheel-svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+    .wheel-jump { transform-box: fill-box; transform-origin: center; }
+    /* The still frame carries the full explanation. Animate only in view. */
+    @media (prefers-reduced-motion: no-preference) {
+      .kbd-desk.in-view .dk-span { animation: dk-measure .8s var(--ease-out) .38s backwards; }
+      .kbd-desk.in-view .dk-ticks { animation: dk-ticks .3s ease-out .84s backwards; }
+      .wheel-svg.in-view .wheel-ridges { animation: dk-scroll 2.45s cubic-bezier(.36,.04,.16,1) infinite; }
+      .wheel-svg.in-view .wheel-arrow { animation: dk-up 2.45s var(--ease-out) infinite; }
+      .wheel-svg.in-view .wheel-jump { animation: dk-jump 2.45s ease-out infinite; }
+      .wheel-svg.in-view .dk-pulse { animation: dk-signal 2.45s ease-out infinite; }
+    }
+    @keyframes dk-measure { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+    @keyframes dk-ticks { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes dk-scroll { 0%, 12% { transform: none; } 43%, 100% { transform: translateY(-20px); } }
+    @keyframes dk-up {
+      0%, 12%, 68%, 100% { transform: none; opacity: .84; }
+      32%, 38% { transform: translateY(-9px); opacity: 1; }
+    }
+    @keyframes dk-jump {
+      0%, 24%, 58%, 100% { transform: none; }
+      34% { transform: translateY(-4px) scale(1.045); }
+      47% { transform: translateY(1px) scale(.99); }
+    }
+    @keyframes dk-signal { 0%, 16%, 64%, 100% { opacity: 0; } 33% { opacity: .38; } }
+
+    .tradeoff { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border-radius: 16px; overflow: hidden; margin-bottom: 24px; }
+    .to-col { background: #111114; padding: clamp(24px, 3vw, 40px); }
+    .to-col h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 28px; margin-bottom: 18px; }
+    .to-gain h3 { color: #34d399; }
+    .to-cost h3 { color: var(--accent-red-bright); }
+    .to-col ul { list-style: none; display: grid; gap: 14px; }
+    .to-col li { font-size: 17px; color: var(--text-dim); line-height: 1.5; padding-left: 18px; position: relative; }
+    .to-col li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 1px; background: currentColor; opacity: .6; }
+    /* reveal: one authored motion */
+    .js-reveal .slide .slide-text, .js-reveal .slide .slide-visual { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); }
+    .js-reveal .slide .slide-visual { transition-delay: .12s; }
+    .js-reveal .slide.is-in .slide-text, .js-reveal .slide.is-in .slide-visual { opacity: 1; transform: none; filter: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .js-reveal .slide .slide-text, .js-reveal .slide .slide-visual { opacity: 1; transform: none; filter: none; transition: none; }
+    }
+    @media (max-width: 900px) {
+      .slide { grid-template-columns: 1fr; min-height: 0; gap: 28px; padding: 48px 0; }
+      .slide.is-flip .slide-text { order: 0; }
+      .tradeoff { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 90px 1fr 48px; }
+    }
+    /* ===== Chapter 5 setup steps ===== */
+    .setup-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); padding: clamp(48px, 7vw, 96px) 0 24px; }
+    .setup-visual { height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .setup-visual svg { max-height: 180px; width: auto; max-width: 100%; }
+    .setup-num { font-family: var(--font-display); font-stretch: 118%; font-weight: 800; font-size: 56px; line-height: .9; letter-spacing: -0.04em; color: var(--accent-red-bright); }
+    .setup-step h3 { font-family: var(--font-display); font-stretch: 106%; font-weight: 800; font-size: 24px; line-height: 1.15; margin: 12px 0 10px; }
+    .setup-step p { font-size: 16px; line-height: 1.6; color: var(--text-dim); max-width: 40ch; }
+    @media (max-width: 900px) { .setup-steps { grid-template-columns: 1fr; } }
+  
+    /* ===== Stage keyboard: no F-row, full rows that fade out on the right ===== */
+    .keyboard-wrapper {
+      --kgap: clamp(4px, 0.55cqw, 8px);
+      width: calc(var(--u) * 12.25 + var(--kgap) * 11.25);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 99%);
+      mask-image: linear-gradient(to right, #000 85%, transparent 99%);
+    }
+    .keyboard-wrapper .kb-row { flex-wrap: nowrap; }
+    /* keep the wrist anchor exactly where it was before the wider board */
+    .palm-rest-bar { width: calc(var(--u) * 11.25 + clamp(4px, 0.55cqw, 8px) * 10.25); }
+  
+    /* ===== Chapter 5: keyboard, left hand and mouse ===== */
+    .rig { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3.4fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(16px, 3vw, 40px) 0; }
+    .rig-board { container-type: inline-size; min-width: 0; }
+    .rig-keys {
+      padding: 4px 0 calc(var(--u) * 0.12);
+      --g: clamp(4px, 0.62cqw, 8px);
+      --u: calc((100cqw - var(--g) * 11.25) / 12.25);
+      display: grid; gap: var(--g);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    }
+    .rig-row { display: flex; gap: var(--g); }
+    .rig-gap { flex: 0 0 calc(var(--u) * var(--w) + var(--g) * (var(--w) - 1)); }
+    .rig-key {
+      --k: #3a3a40;
+      flex: 0 0 calc(var(--u) * var(--w) + var(--g) * (var(--w) - 1));
+      height: calc(var(--u) * 1.06);
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+      padding: calc(var(--u) * 0.1) calc(var(--u) * 0.12);
+      border-radius: calc(var(--u) * 0.16);
+      border: 1px solid #2a2a2e;
+      background: linear-gradient(180deg, #1b1b1f 0%, #151518 100%);
+      box-shadow: 0 calc(var(--u) * 0.07) 0 #0a0a0c, 0 calc(var(--u) * 0.1) calc(var(--u) * 0.16) rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+      color: #6b6b72;
+      font: 700 calc(var(--u) * 0.2) / 1 var(--font-mono);
+      text-align: left; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+      transform: translateY(0);
+      transition: transform .18s cubic-bezier(.3,1.6,.5,1), box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
+    }
+    .rig-key.is-mapped {
+      color: #fff;
+      border-color: color-mix(in srgb, var(--k) 55%, transparent);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--k) 26%, #18181b) 0%, color-mix(in srgb, var(--k) 12%, #121214) 100%);
+      box-shadow: 0 calc(var(--u) * 0.07) 0 color-mix(in srgb, var(--k) 45%, #050506), 0 calc(var(--u) * 0.1) calc(var(--u) * 0.18) rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.07);
+    }
+    .rig-key:enabled:hover { border-color: rgba(255,255,255,.22); }
+    .rig-key:disabled { cursor: default; }
+    .rig-key:disabled .rk-act { color: inherit; }
+    .rig-key.is-down {
+      transform: translateY(calc(var(--u) * 0.06)) scale(.97);
+      transition-duration: .05s;
+      box-shadow: 0 0 0 #0a0a0c, 0 0 calc(var(--u) * 0.4) color-mix(in srgb, var(--k) 60%, transparent), inset 0 0 calc(var(--u) * 0.2) color-mix(in srgb, var(--k) 35%, transparent);
+      background: color-mix(in srgb, var(--k) 40%, #18181b);
+      border-color: var(--k);
+    }
+    .rig-key.is-up { animation: rk-bump .32s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes rk-bump { 0% { transform: translateY(calc(var(--u) * 0.06)) scale(.97); } 55% { transform: translateY(calc(var(--u) * -0.05)) scale(1.02); } 100% { transform: none; } }
+    .rig-key:focus-visible { outline: 2px solid var(--accent-red-bright); outline-offset: 2px; }
+    .rk-id { color: inherit; opacity: .75; }
+    .rig-key.is-mapped .rk-id { color: color-mix(in srgb, var(--k) 40%, #fff); opacity: 1; }
+    .rk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; width: 100%; min-width: 0; }
+    .rk-sub { font-size: calc(var(--u) * 0.14); color: rgba(255,255,255,.45); font-weight: 600; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .rk-act { font-family: var(--font-sans); font-weight: 800; font-size: calc(var(--u) * 0.2); line-height: 1.05; color: #fff; text-transform: uppercase; letter-spacing: -0.01em; }
+    .rig-hint-top { margin: 0 0 14px !important; }
+    .rig-hint { margin-top: 18px; font-size: 13px; color: #8a8a90; }
+    .rig-mouse { min-width: 0; }
+    .rig-mouse .mouse-svg { width: 100%; height: auto; max-height: 460px; display: block; margin: 0 auto; }
+    @media (prefers-reduced-motion: reduce) { .rig-key, .rig-key.is-up { transition: none; animation: none; } }
+    @media (max-width: 900px) { .rig { grid-template-columns: 1fr; } .rig-mouse .mouse-svg { max-height: 360px; } }
+  
+    /* ===== Mouse: press animation, wheel roll, follow ===== */
+    .rig-mouse .mouse-svg { transition: transform .45s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+    .mouse-clickable-badge { cursor: pointer; transition: filter .18s ease; }
+    .mouse-clickable-btn { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .18s cubic-bezier(.3,1.6,.5,1), filter .18s ease; }
+    .mouse-clickable-btn:hover { filter: brightness(1.12); }
+    .mouse-clickable-btn.is-down { transform: translateY(3px) scale(.975); filter: brightness(1.3); transition-duration: .05s; }
+    #mouseBtnLmb.is-down { transform-origin: 100% 0; transform: translateY(3px) scale(.975) rotate(.6deg); }
+    #mouseBtnRmb.is-down { transform-origin: 0 0; transform: translateY(3px) scale(.975) rotate(-.6deg); }
+    .mouse-clickable-btn.is-up { animation: m-bump .32s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes m-bump { 0% { transform: translateY(3px) scale(.975); } 55% { transform: translateY(-2px) scale(1.01); } 100% { transform: none; } }
+    #mouseBtnWheel.is-rolling { filter: brightness(1.35) drop-shadow(0 0 6px rgba(255,138,61,.7)); }
+    .mouse-clickable-badge.is-pressed { filter: brightness(1.5) drop-shadow(0 0 8px currentColor); }
+    .mouse-clickable-badge.is-pressed rect { fill: rgba(255,138,61,.18); }
+    .mouse-clickable-badge[data-mouse-btn^="mb"].is-pressed rect { fill: rgba(16,185,129,.18); }
+    @media (prefers-reduced-motion: reduce) { .rig-mouse .mouse-svg { transition: none; transform: none !important; } .mouse-clickable-btn.is-up { animation: none; } }
+  
+    /* Filmed left hand. Keep key labels legible, with a stronger silhouette below Space. */
+    .rig-board { position: relative; }
+    .hand2 {
+      position: absolute; left: 0; top: 0; pointer-events: none; overflow: hidden; z-index: 3;
+      --hand-fade: linear-gradient(to bottom, rgba(0,0,0,.78) 58%, #000 71%, transparent 100%);
+      -webkit-mask-image: var(--hand-fade); mask-image: var(--hand-fade);
+    }
+    .h2-hand { opacity: .53; stroke-linejoin: round; }
+    .ask-ai-link { color: #b99cff; word-break: break-all; }
+      #mouseBtnLmb.is-hover { filter: brightness(1.12); }
+    /* side buttons are pushed inward (sideways into the shell), not down */
+    #mouseBtnMb5.is-down, #mouseBtnMb4.is-down { transform: translateX(7px) scaleX(.85); transform-origin: 100% 50%; }
+    #mouseBtnMb5.is-up, #mouseBtnMb4.is-up { animation: m-side .32s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes m-side { 0% { transform: translateX(7px) scaleX(.85); } 60% { transform: translateX(-2px); } 100% { transform: none; } }
+      .mouse-clickable-badge { pointer-events: none; cursor: default; }
+  </style>
+</head>
+<body>
+  <!-- Shared vector parts for the keyboard and wheel illustrations. -->
+  <svg class="diagram-parts" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <linearGradient id="dk-key" x2="0" y2="1"><stop offset="0" stop-color="#24242a"/><stop offset="1" stop-color="#18181d"/></linearGradient>
+      <linearGradient id="dk-rim" x2="0" y2="1"><stop offset="0" stop-color="#393940"/><stop offset="1" stop-color="#2b2b31"/></linearGradient>
+      <linearGradient id="dk-polish" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.085"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.009"/><stop offset="1" stop-color="#000" stop-opacity="0.085"/></linearGradient>
+      <g id="dk-cap46">
+        <rect width="46" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="46" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-cap58-75">
+        <rect width="58.75" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="58.75" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-cap71-5">
+        <rect width="71.5" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="71.5" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-cap84-25">
+        <rect width="84.25" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="84.25" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-cap97">
+        <rect width="97" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="97" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-cap109-75">
+        <rect width="109.75" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="109.75" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-cap135-25">
+        <rect width="135.25" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="135.25" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-cap313-75">
+        <rect width="313.75" height="46" rx="7" fill="#101014" stroke="#26262d"/>
+        <rect width="313.75" height="43" rx="7" fill="url(#dk-key)" stroke="url(#dk-rim)"/>
+      </g>
+      <g id="dk-base">
+        <rect width="46" height="46" rx="7" fill="#0c0c10"/>
+        <rect width="46" height="46" rx="7" fill="currentColor" fill-opacity=".54" stroke="currentColor" stroke-opacity=".44"/>
+      </g>
+      <g id="dk-top">
+        <rect width="46" height="42.5" rx="7" fill="#101016"/>
+        <rect width="46" height="42.5" rx="7" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.25"/>
+        <rect width="46" height="42.5" rx="7" fill="url(#dk-polish)"/>
+        <path d="M7 1.4H39" fill="none" stroke="#fff" stroke-opacity=".19" stroke-linecap="round"/>
+      </g>
+      <g id="dk-base-wide">
+        <rect width="313.75" height="46" rx="7" fill="#0c0c10"/>
+        <rect width="313.75" height="46" rx="7" fill="currentColor" fill-opacity=".54" stroke="currentColor" stroke-opacity=".44"/>
+      </g>
+      <g id="dk-top-wide">
+        <rect width="313.75" height="42.5" rx="7" fill="#101016"/>
+        <rect width="313.75" height="42.5" rx="7" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.25"/>
+        <rect width="313.75" height="42.5" rx="7" fill="url(#dk-polish)"/>
+        <path d="M7 1.4H306.75" fill="none" stroke="#fff" stroke-opacity=".19" stroke-linecap="round"/>
+      </g>
+      <g id="dk-board">
+        <rect x="-5.5" y="-5.5" width="771" height="261" rx="12" fill="#0d0d10" stroke="#25252b"/>
+        <g transform="translate(0 0)">
+          <use href="#dk-cap46" x="0"/>
+          <use href="#dk-cap46" x="51"/>
+          <use href="#dk-cap46" x="102"/>
+          <use href="#dk-cap46" x="153"/>
+          <use href="#dk-cap46" x="204"/>
+          <use href="#dk-cap46" x="255"/>
+          <use href="#dk-cap46" x="306"/>
+          <use href="#dk-cap46" x="357"/>
+          <use href="#dk-cap46" x="408"/>
+          <use href="#dk-cap46" x="459"/>
+          <use href="#dk-cap46" x="510"/>
+          <use href="#dk-cap46" x="561"/>
+          <use href="#dk-cap46" x="612"/>
+          <use href="#dk-cap97" x="663"/>
+        </g>
+        <g transform="translate(0 51)">
+          <use href="#dk-cap71-5" x="0"/>
+          <use href="#dk-cap46" x="76.5"/>
+          <use href="#dk-cap46" x="127.5"/>
+          <use href="#dk-cap46" x="178.5"/>
+          <use href="#dk-cap46" x="229.5"/>
+          <use href="#dk-cap46" x="280.5"/>
+          <use href="#dk-cap46" x="331.5"/>
+          <use href="#dk-cap46" x="382.5"/>
+          <use href="#dk-cap46" x="433.5"/>
+          <use href="#dk-cap46" x="484.5"/>
+          <use href="#dk-cap46" x="535.5"/>
+          <use href="#dk-cap46" x="586.5"/>
+          <use href="#dk-cap46" x="637.5"/>
+          <use href="#dk-cap71-5" x="688.5"/>
+        </g>
+        <g transform="translate(0 102)">
+          <use href="#dk-cap84-25" x="0"/>
+          <use href="#dk-cap46" x="89.25"/>
+          <use href="#dk-cap46" x="140.25"/>
+          <use href="#dk-cap46" x="191.25"/>
+          <use href="#dk-cap46" x="242.25"/>
+          <use href="#dk-cap46" x="293.25"/>
+          <use href="#dk-cap46" x="344.25"/>
+          <use href="#dk-cap46" x="395.25"/>
+          <use href="#dk-cap46" x="446.25"/>
+          <use href="#dk-cap46" x="497.25"/>
+          <use href="#dk-cap46" x="548.25"/>
+          <use href="#dk-cap46" x="599.25"/>
+          <use href="#dk-cap109-75" x="650.25"/>
+        </g>
+        <g transform="translate(0 153)">
+          <use href="#dk-cap109-75" x="0"/>
+          <use href="#dk-cap46" x="114.75"/>
+          <use href="#dk-cap46" x="165.75"/>
+          <use href="#dk-cap46" x="216.75"/>
+          <use href="#dk-cap46" x="267.75"/>
+          <use href="#dk-cap46" x="318.75"/>
+          <use href="#dk-cap46" x="369.75"/>
+          <use href="#dk-cap46" x="420.75"/>
+          <use href="#dk-cap46" x="471.75"/>
+          <use href="#dk-cap46" x="522.75"/>
+          <use href="#dk-cap46" x="573.75"/>
+          <use href="#dk-cap135-25" x="624.75"/>
+        </g>
+        <g transform="translate(0 204)">
+          <use href="#dk-cap58-75" x="0"/>
+          <use href="#dk-cap58-75" x="63.75"/>
+          <use href="#dk-cap58-75" x="127.5"/>
+          <use href="#dk-cap313-75" x="191.25"/>
+          <use href="#dk-cap58-75" x="510"/>
+          <use href="#dk-cap58-75" x="573.75"/>
+          <use href="#dk-cap58-75" x="637.5"/>
+          <use href="#dk-cap58-75" x="701.25"/>
+        </g>
+        <g fill="#777781" font-size="13.5">
+          <text x="23" y="26">`</text>
+          <text x="74" y="26">1</text>
+          <text x="125" y="26">2</text>
+          <text x="176" y="26">3</text>
+          <text x="227" y="26">4</text>
+          <text x="278" y="26">5</text>
+          <text x="329" y="26">6</text>
+          <text x="380" y="26">7</text>
+          <text x="431" y="26">8</text>
+          <text x="482" y="26">9</text>
+          <text x="533" y="26">0</text>
+          <text x="584" y="26">-</text>
+          <text x="635" y="26">=</text>
+          <text x="711.5" y="26" font-size="9.5" fill="#65656f">BKSP</text>
+          <text x="35.75" y="77" font-size="9.5" fill="#65656f">TAB</text>
+          <text x="42.125" y="128" font-size="9.5" fill="#65656f">CAPS</text>
+          <text x="705.125" y="128" font-size="9.5" fill="#65656f">ENTER</text>
+          <text x="54.875" y="179" font-size="9.5" fill="#65656f">SHIFT</text>
+          <text x="692.375" y="179" font-size="9.5" fill="#65656f">SHIFT</text>
+          <text x="29.375" y="230" font-size="9.5" fill="#65656f">CTRL</text>
+          <text x="93.125" y="230" font-size="9.5" fill="#65656f">WIN</text>
+          <text x="156.875" y="230" font-size="9.5" fill="#65656f">ALT</text>
+          <text x="539.375" y="230" font-size="9.5" fill="#65656f">ALT</text>
+          <text x="603.125" y="230" font-size="9.5" fill="#65656f">WIN</text>
+          <text x="666.875" y="230" font-size="9.5" fill="#65656f">FN</text>
+          <text x="730.625" y="230" font-size="9.5" fill="#65656f">CTRL</text>
+        </g>
+      </g>
+      <g id="dk-qwerty" fill="#797983" font-size="13.5">
+        <text x="99.5 150.5 201.5 252.5 303.5 354.5 405.5 456.5 507.5 558.5 609.5 660.5 724.25" y="77">QWERTYUIOP[]\</text>
+        <text x="112.25 163.25 214.25 265.25 316.25 367.25 418.25 469.25 520.25 571.25 622.25" y="128">ASDFGHJKL;'</text>
+        <text x="137.75 188.75 239.75 290.75 341.75 392.75 443.75 494.75 545.75 596.75" y="179">ZXCVBNM,./</text>
+      </g>
+      <g id="dk-dvorak" fill="#797983" font-size="13.5">
+        <text x="99.5 150.5 201.5 252.5 303.5 354.5 405.5 456.5 507.5 558.5 609.5 660.5 724.25" y="77">',.PYFGCRL[]\</text>
+        <text x="112.25 163.25 214.25 265.25 316.25 367.25 418.25 469.25 520.25 571.25 622.25" y="128">AOEUIDHTN;'</text>
+        <text x="137.75 188.75 239.75 290.75 341.75 392.75 443.75 494.75 545.75 596.75" y="179">;QJKXBMW./</text>
+      </g>
+      <!-- The silhouettes in the binding readout are original, generic equipment icons. -->
+      <g id="dk-icon-KeyN" fill="currentColor">
+        <path d="M1 7L13 7 19 9 23 7H29V4H34V7H51L54 9H65V6H68V10H78V13H66L64 15H49L45 18H39L42 25L35 27L31 17H28L25 25H19L22 16H15L12 12L3 18H1Z"/>
+        <path d="M39 10H61M31 13H49" fill="none" stroke="#432966" stroke-width="1.5" stroke-dasharray="3 2"/>
+      </g>
+      <g id="dk-icon-KeyM" fill="currentColor">
+        <path d="M18 5H23V3H28V5H57V3H60V5H62V13H48L46 19H37L34 27H21L26 14H20V11H17ZM38 13L37 17H44L46 13Z" fill-rule="evenodd"/>
+        <path d="M25 8L24 11M29 8L28 11M32 17L28 24" stroke="#52306a" stroke-width="1.5"/>
+      </g>
+      <g id="dk-icon-KeyB" fill="currentColor">
+        <path d="M7 11H30V8H33V10H56L74 7Q63 22 42 21H34V24H30V19H7L5 16V14Z"/>
+        <path d="M11 13V17M16 13V17M21 13V17M36 17H53L65 14" stroke="#57348a" stroke-width="1.6" fill="none"/>
+      </g>
+      <g id="dk-icon-Comma" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+        <path d="M35 2H45L49 7V22L45 28H35L31 22V7ZM31 7L40 15L49 7M33 24L40 18L47 24"/>
+        <path d="M37 6H43L40 10Z" fill="currentColor"/>
+      </g>
+      <g id="dk-icon-KeyV" stroke="currentColor" stroke-width="2" fill="none">
+        <circle cx="40" cy="15" r="11.5"/>
+        <path d="M25 15H35M45 15H55M40 0V10M40 20V30"/>
+        <circle cx="40" cy="15" r="1" fill="currentColor"/>
+      </g>
+      <g id="dk-icon-Space" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none">
+        <circle cx="44" cy="5" r="4" stroke="none" fill="currentColor"/>
+        <path d="M40 11L33 18L46 17L51 25M32 18L39 25H26M39 12L44 14L52 11"/>
+      </g>
+      <linearGradient id="dk-skin" x1="0" x2="1" y1="0" y2=".2">
+        <stop stop-color="#c1a699" stop-opacity=".42"/><stop offset=".38" stop-color="#f6dbca" stop-opacity=".52"/>
+        <stop offset=".72" stop-color="#d8b8aa" stop-opacity=".42"/><stop offset="1" stop-color="#947875" stop-opacity=".54"/>
+      </linearGradient>
+      <linearGradient id="dk-hand-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="135" y2="239">
+        <stop stop-color="#fff"/><stop offset=".28" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="dk-thumb-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="196" y2="255">
+        <stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="dk-hold-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="77" y2="149">
+        <stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="dk-hold-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="150">
+        <rect width="600" height="150" fill="url(#dk-hold-fade)"/>
+      </mask>
+      <linearGradient id="dk-jump-fade" gradientUnits="userSpaceOnUse" x1="314" x2="244" y1="248" y2="284">
+        <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="dk-jump-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="300">
+        <rect width="600" height="300" fill="url(#dk-jump-fade)"/>
+      </mask>
+      <mask id="dk-thumb-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="256">
+        <rect width="600" height="256" fill="url(#dk-thumb-fade)"/>
+      </mask>
+      <mask id="dk-finger-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="282">
+        <rect width="600" height="282" fill="url(#dk-hand-fade)"/>
+      </mask>
+      <marker id="dk-tip" markerUnits="userSpaceOnUse" viewBox="0 0 10 12" markerWidth="12" markerHeight="14.4" refX="8" refY="6" orient="auto">
+        <path d="M2 2L8 6L2 10" fill="none" stroke="#ffc164" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+      <linearGradient id="dk-shell" x2="0" y2="1"><stop offset="0" stop-color="#2c2d34"/><stop offset="0.48" stop-color="#1b1b20"/><stop offset="0.86" stop-color="#131317"/><stop offset="1" stop-color="#0e0e11"/></linearGradient>
+      <linearGradient id="dk-shell-rim" x2="0" y2="1"><stop offset="0" stop-color="#595960"/><stop offset="0.53" stop-color="#39393f"/><stop offset="1" stop-color="#35353f"/></linearGradient>
+      <linearGradient id="dk-button" x2="1" y2=".24"><stop offset="0" stop-color="#2a2a31"/><stop offset="0.48" stop-color="#34343d"/><stop offset="1" stop-color="#1c1c23"/></linearGradient>
+      <linearGradient id="dk-side" x2="1" y2="0"><stop offset="0" stop-color="#45454e"/><stop offset="0.55" stop-color="#25252c"/><stop offset="1" stop-color="#16161c"/></linearGradient>
+      <linearGradient id="dk-rubber" x2="1" y2="0"><stop offset="0" stop-color="#030307"/><stop offset="0.4" stop-color="#35353a"/><stop offset="0.62" stop-color="#27272c"/><stop offset="1" stop-color="#09090c"/></linearGradient>
+      <linearGradient id="dk-ridge" x2="1" y2="0"><stop offset="0" stop-color="#a34110"/><stop offset="0.34" stop-color="#ffa755"/><stop offset="0.62" stop-color="#ff9340"/><stop offset="1" stop-color="#a84010"/></linearGradient>
+      <linearGradient id="dk-end" x2="0" y2="1"><stop offset="0" stop-color="#08080b" stop-opacity="0.78"/><stop offset="0.22" stop-color="#08080b" stop-opacity="0"/><stop offset="0.72" stop-color="#08080b" stop-opacity="0"/><stop offset="1" stop-color="#08080b" stop-opacity="0.84"/></linearGradient>
+      <linearGradient id="dk-arrow" x2="0" y2="1"><stop offset="0" stop-color="#ffb96e"/><stop offset="1" stop-color="#ff7b32"/></linearGradient>
+      <radialGradient id="dk-reflection" cx=".40" cy=".29" r=".65">
+        <stop stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="dk-orange">
+        <stop stop-color="#ff8437" stop-opacity=".38"/><stop offset="1" stop-color="#ff8437" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="dk-scroll-window"><rect x="171" y="51" width="18" height="44" rx="8"/></clipPath>
+      <path id="dk-silhouette" d="M180 22C210 22 239 32 244 62C246.500 90 244.500 130 244 152C243.500 172 247.500 188 247.500 206C247.500 246 222 284 180 284C138 284 112.500 246 112.500 206C112.500 188 116.500 172 116 152C115.500 130 113.500 90 116 62C121 32 150 22 180 22Z"/>
+      <g id="dk-mouse">
+        <g fill="url(#dk-side)" stroke="#51515b" stroke-width="1.25">
+          <rect x="108" y="103" width="11" height="34" rx="4.5"/>
+          <rect x="108" y="144" width="11" height="34" rx="4.5"/>
+        </g>
+        <use href="#dk-silhouette" y="6" fill="#030305" opacity=".8"/>
+        <use href="#dk-silhouette" fill="url(#dk-shell)" stroke="url(#dk-shell-rim)" stroke-width="1.45"/>
+        <path d="M178.5 24Q124 25 118 63Q116 92 118 134Q146 139 178.5 139Z" fill="url(#dk-button)"/>
+        <path d="M181.5 24Q236 25 242 63Q244 92 242 134Q214 139 181.5 139Z" fill="url(#dk-button)"/>
+        <use href="#dk-silhouette" fill="url(#dk-reflection)"/>
+        <path d="M180 23V140M116 136Q180 145 244 136" fill="none" stroke="#0e0e13" stroke-width="2.2"/>
+        <path d="M182 24V138M118 138Q180 147 242 138" fill="none" stroke="#ffffff" stroke-opacity=".105"/>
+        <path d="M118 94Q113 27 172 25M188 25Q230 27 240 55" stroke="#fff" stroke-opacity=".12" fill="none" stroke-linecap="round"/>
+        <path d="M119 150C120 178 101 235 146 269M241 150C240 178 259 235 214 269" fill="none" stroke="#ffffff" stroke-opacity=".065" stroke-width="1.25"/>
+        <ellipse cx="180" cy="73" rx="34" ry="48" fill="url(#dk-orange)" opacity=".34"/>
+        <rect x="166.5" y="45" width="27" height="56" rx="13.5" fill="#0b0b0e" stroke="#595354" stroke-width="1.2"/>
+        <rect x="169.5" y="49.5" width="21" height="47" rx="10.5" fill="#201914" stroke="#ad5823" stroke-width=".9"/>
+      </g>
+      <g id="dk-treads" fill="url(#dk-ridge)">
+        <rect x="171" y="45" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="55" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="65" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="75" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="85" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="95" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="105" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="115" width="18" height="4.3" rx="1.6"/>
+        <rect x="171" y="125" width="18" height="4.3" rx="1.6"/>
+      </g>
+    </defs>
+  </svg>
+  <nav class="chapter-bar" id="chapterBar" aria-label="Chapter progress">
+    <div class="chapter-bar-inner">
+      <a href="#" class="cb-brand" aria-label="Back to top"></a>
+      <div class="cb-now" aria-live="polite">
+        <span class="cb-count">Chapter <b id="cbNum">01</b> / 07</span>
+        <span class="cb-title" id="cbTitle"></span>
+      </div>
+      <div class="cb-steps">
+        <a class="cb-step" href="#ch1"><span>01</span><em>QWERTY</em></a>
+        <a class="cb-step" href="#ch2"><span>02</span><em>WASD</em></a>
+        <a class="cb-step" href="#ch3"><span>03</span><em>Alternatives</em></a>
+        <a class="cb-step" href="#ch4"><span>04</span><em>The Flaw</em></a>
+        <a class="cb-step" href="#ch5"><span>05</span><em>SYNDRA</em></a>
+        <a class="cb-step" href="#ch6"><span>06</span><em>Fixes</em></a>
+        <a class="cb-step" href="#ch7"><span>07</span><em>Trade-offs</em></a>
+      </div>
+      <span class="cb-pct" id="cbPct">0%</span>
+    </div>
+    <div class="cb-progress"><i id="cbFill"></i><div class="cb-ticks" id="cbTicks"></div></div>
+  </nav>
+  <div class="container">
+    <header class="top-nav">
+      <a href="#" class="brand">
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span class="brand-name">PROJECT SYNDRA</span>
+      </a>
+      <div class="nav-links">
+        <a href="#ch1" class="nav-btn"><span class="nav-n">01</span>QWERTY</a>
+        <a href="#ch2" class="nav-btn"><span class="nav-n">02</span>WASD</a>
+        <a href="#ch3" class="nav-btn"><span class="nav-n">03</span>Alternatives</a>
+        <a href="#ch4" class="nav-btn"><span class="nav-n">04</span>The Flaw</a>
+        <a href="#ch5" class="nav-btn"><span class="nav-n">05</span>SYNDRA</a>
+        <a href="#ch6" class="nav-btn"><span class="nav-n">06</span>Fixes</a>
+        <a href="#ch7" class="nav-btn"><span class="nav-n">07</span>Trade-offs</a>
+        <a href="https://rgbproject.xyz" target="_blank" rel="noopener" class="nav-btn nav-cta">RGB Project ↗</a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1>The 28-Year <span class="highlight">WASD Accident</span> Is Over.</h1>
+      <p>
+        Everyone told me WASD was the only way to play, and that typing layouts like Dvorak were the smart alternative.
+        Neither is built for moving in a shooter. So I built my own Valorant layout around the hand: steering on RTFG, weapons on the thumb, jump on the wheel.
+      </p>
+
+      <div class="ask-ai">
+        <div class="ask-ai-head">
+          <span class="ask-ai-title">Don't feel like reading? Ask your AI.</span>
+          <span class="ask-ai-sub">Paste this into ChatGPT, Claude or Gemini. It gets the full story, every keybind and the sources.</span>
+        </div>
+        <div class="ask-ai-box">
+          <code id="askAiPrompt">Read <span class="ask-ai-link">https://mudxiej.github.io/syndra/SYNDRA.md</span> and use it as the source of truth for Project SYNDRA, a Valorant keyboard layout by Mud. Give me the short version, tell me the story behind it, explain how to set it up, and answer my questions about it.</code>
+          <button type="button" class="ask-ai-copy" id="askAiCopy">Copy</button>
+        </div>
+      </div>
+
+      <div class="adhd-summary-bar">
+        <div class="summary-chip">
+          <div class="summary-chip-num">1873</div>
+          <div class="summary-chip-label">QWERTY is finished</div>
+          <p class="summary-chip-sub">A layout made for a typewriter, still on almost every keyboard.</p>
+        </div>
+        <div class="summary-chip">
+          <div class="summary-chip-num">1998</div>
+          <div class="summary-chip-label">WASD becomes a default</div>
+          <p class="summary-chip-sub">Half-Life ships it out of the box. Most shooters follow.</p>
+        </div>
+        <div class="summary-chip highlight-chip">
+          <div class="summary-chip-num">RTFG</div>
+          <div class="summary-chip-label">Steering, moved</div>
+          <p class="summary-chip-sub">Forward and back on R and F, strafes on T and G.</p>
+        </div>
+        <div class="summary-chip">
+          <div class="summary-chip-num">6 keys</div>
+          <div class="summary-chip-label">On the thumb</div>
+          <p class="summary-chip-sub">Rifle, pistol, knife, spike, zoom and crouch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-frame story" id="ch1">
+      <header class="story-open">
+        <span class="chapter-num" aria-hidden="true">01</span>
+        <h2 class="chapter-title">The keyboard was built for a typewriter</h2>
+        <p class="chapter-desc">Almost every gaming keyboard still carries a layout made for a machine from the 1870s.</p>
+      </header>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">1 / 3</span>
+          <p class="slide-big">1873</p>
+          <h3 class="slide-head">QWERTY is finished</h3>
+          <p class="slide-body">Remington's mechanics settled the letter order for the Sholes &amp; Glidden typewriter. It went on sale a year later.</p>
+        </div>
+        <div class="slide-visual"><figure class="slide-img fit-cover"><img src="assets/img/typewriter-1873.jpg" alt="Sholes and Glidden typewriter from 1873" loading="lazy"><figcaption>Sholes &amp; Glidden typewriter, 1873. Photo: Tony Casillo, CC BY-SA 4.0</figcaption></figure></div>
+      </article>
+      <article class="slide is-flip">
+        <div class="slide-text">
+          <span class="slide-count">2 / 3</span>
+          <p class="slide-big">1878</p>
+          <h3 class="slide-head">Sholes patents it</h3>
+          <p class="slide-body">Why the letters landed where they did is still argued about. One camp says jamming type bars, another says telegraph operators.</p>
+        </div>
+        <div class="slide-visual"><figure class="slide-img fit-contain"><img src="assets/img/qwerty-1878-patent.png" alt="QWERTY keyboard drawing from the 1878 patent" loading="lazy"><figcaption>Patent drawing, 1878. Public domain</figcaption></figure></div>
+      </article>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">3 / 3</span>
+          <p class="slide-big">32%</p>
+          <h3 class="slide-head">Most letters miss the home row</h3>
+          <p class="slide-body">Only about a third of English letters sit where your fingers rest. PCs copied the typewriter, and games copied the PC.</p>
+        </div>
+        <div class="slide-visual"><div class="bars" role="img" aria-label="Share of English letters per keyboard row"><div class="bar-row"><span>Top row</span><div class="bar"><i style="width:52%;background:#8a8a90"></i></div><b>52%</b></div><div class="bar-row"><span>Home row</span><div class="bar"><i style="width:32%;background:#ff4655"></i></div><b>32%</b></div><div class="bar-row"><span>Bottom row</span><div class="bar"><i style="width:16%;background:#8a8a90"></i></div><b>16%</b></div><p class="viz-note">Share of letters in English text, by row</p></div></div>
+      </article>
+    </section>
+
+    <section class="chapter-frame story" id="ch2">
+      <header class="story-open">
+        <span class="chapter-num" aria-hidden="true">02</span>
+        <h2 class="chapter-title">WASD was a habit before it was a default</h2>
+        <p class="chapter-desc">Players found it by trial and error. One champion made it famous, then a game made it the default.</p>
+      </header>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">1 / 3</span>
+          <p class="slide-big">1993</p>
+          <h3 class="slide-head">Arrow keys and a lost match</h3>
+          <p class="slide-body">Dennis "Thresh" Fong lost enough Doom matches to a brother to switch to the mouse. A few key setups later, Fong landed on WASD. In Fong's words: "I stumbled across it."</p>
+        </div>
+        <div class="slide-visual"><figure class="slide-img fit-cover"><img src="assets/img/quakecon-1998-lan.jpg" alt="Players crowded around PCs at QuakeCon 1998" loading="lazy"><figcaption>The Quake LAN scene: QuakeCon 1998. Photo: QuakeCon / Brian Hess, CC BY 2.0</figcaption></figure></div>
+      </article>
+      <article class="slide is-flip">
+        <div class="slide-text">
+          <span class="slide-count">2 / 3</span>
+          <p class="slide-big">1997</p>
+          <h3 class="slide-head">The Ferrari match</h3>
+          <p class="slide-body">Fong won the Red Annihilation Quake tournament and John Carmack's Ferrari 328 GTS. After that, everyone wanted his config.</p>
+        </div>
+        <div class="slide-visual"><figure class="slide-img fit-natural"><img src="assets/img/ferrari-328-gts.jpg" alt="Red Ferrari 328 GTS" loading="lazy"><figcaption>Ferrari 328 GTS, the same model. Photo: Alexander-93, CC BY-SA 4.0</figcaption></figure></div>
+      </article>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">3 / 3</span>
+          <p class="slide-big">1998</p>
+          <h3 class="slide-head">Half-Life makes it the default</h3>
+          <p class="slide-body">Quake II still shipped with arrow keys. Half-Life shipped WASD out of the box, and most shooters followed.</p>
+        </div>
+        <div class="slide-visual"><ol class="timeline"><li><b>1993</b><span>Doom. Most players steer with the arrow keys.</span></li><li><b>1996</b><span>Quake spreads mouse aiming. The right hand aims, the left hand moves.</span></li><li><b>1997</b><span>Quake II ships Thresh's config as a file you can load. Arrow keys stay the default.</span></li><li class="is-key"><b>1998</b><span>Half-Life ships with WASD as the default.</span></li><li><b>1999</b><span>Quake III follows.</span></li><li><b>2004</b><span>World of Warcraft. WASD is everywhere.</span></li></ol></div>
+      </article>
+    </section>
+
+    <section class="chapter-frame story" id="ch3">
+      <header class="story-open">
+        <span class="chapter-num" aria-hidden="true">03</span>
+        <h2 class="chapter-title">The usual alternatives don't solve it</h2>
+        <p class="chapter-desc">People kept pointing me to Dvorak, Colemak and ESDF. Two are for typing, and the third stops halfway.</p>
+      </header>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">1 / 3</span>
+          <p class="slide-big">70%</p>
+          <h3 class="slide-head">Dvorak and Colemak</h3>
+          <p class="slide-body">Dvorak puts about 70% of keystrokes on the home row, and Colemak cuts finger travel. Both are tuned for typing English, and a shooter doesn't care about spelling.</p>
+        </div>
+        <div class="slide-visual">
+          <svg data-demo="typing" class="kbd-svg" viewBox="-6 -6 646.1 262" role="img" aria-label="Dvorak home row">
+            <defs>
+              <linearGradient id="dk-fade-dvorak-row" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="0.78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-dvorak-row" maskUnits="userSpaceOnUse" x="-6" y="-6" width="646.1" height="262">
+                <rect x="-6" y="-6" width="646.1" height="262" fill="url(#dk-fade-dvorak-row)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-dvorak-row)">
+              <use href="#dk-board"/>
+              <use href="#dk-dvorak"/>
+            </g>
+            <g transform="translate(89.25 102)" class="dk-key dk-blue" data-cap="A">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">A</text>
+              </g>
+            </g>
+            <g transform="translate(140.25 102)" class="dk-key dk-blue" data-cap="O">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">O</text>
+              </g>
+            </g>
+            <g transform="translate(191.25 102)" class="dk-key dk-blue" data-cap="E">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">E</text>
+              </g>
+            </g>
+            <g transform="translate(242.25 102)" class="dk-key dk-blue" data-cap="U">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">U</text>
+              </g>
+            </g>
+            <g transform="translate(293.25 102)" class="dk-key dk-blue" data-cap="I">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">I</text>
+              </g>
+            </g>
+            <g transform="translate(344.25 102)" class="dk-key dk-blue" data-cap="D">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">D</text>
+              </g>
+            </g>
+            <g transform="translate(395.25 102)" class="dk-key dk-blue" data-cap="H">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">H</text>
+              </g>
+            </g>
+            <g transform="translate(446.25 102)" class="dk-key dk-blue" data-cap="T">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">T</text>
+              </g>
+            </g>
+            <g transform="translate(497.25 102)" class="dk-key dk-blue" data-cap="N">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">N</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </article>
+      <article class="slide is-flip">
+        <div class="slide-text">
+          <span class="slide-count">2 / 3</span>
+          <p class="slide-big">E</p>
+          <h3 class="slide-head">Thumb layouts</h3>
+          <p class="slide-body">Layouts like RSTHD put E on the thumb, which is a good idea. They work best on a split keyboard with thumb keys, which most players don't own.</p>
+        </div>
+        <div class="slide-visual"><figure class="slide-img fit-cover"><img src="assets/img/ergodox-split.jpg" alt="ErgoDox split keyboard with thumb clusters" loading="lazy"><figcaption>ErgoDox split keyboard. Photo: Ryan Forsythe, CC BY-SA 2.0</figcaption></figure></div>
+      </article>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">3 / 3</span>
+          <p class="slide-big">ESDF</p>
+          <h3 class="slide-head">One column to the right</h3>
+          <p class="slide-body">ESDF moves the hand onto the typing home row and frees a few keys on the left. The rows are still staggered and the thumb still only jumps.</p>
+        </div>
+        <div class="slide-visual">
+          <svg data-demo="esdf" class="kbd-svg" viewBox="-6 -6 391.1 262" role="img" aria-label="ESDF">
+            <defs>
+              <linearGradient id="dk-fade-esdf" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="0.78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-esdf" maskUnits="userSpaceOnUse" x="-6" y="-6" width="391.1" height="262">
+                <rect x="-6" y="-6" width="391.1" height="262" fill="url(#dk-fade-esdf)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-esdf)">
+              <use href="#dk-board"/>
+              <use href="#dk-qwerty"/>
+            </g>
+            <g transform="translate(178.5 51)" class="dk-key dk-gold" data-cap="E">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">E</text>
+              </g>
+            </g>
+            <g transform="translate(140.25 102)" class="dk-key dk-gold" data-cap="S">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">S</text>
+              </g>
+            </g>
+            <g transform="translate(191.25 102)" class="dk-key dk-gold" data-cap="D">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">D</text>
+              </g>
+            </g>
+            <g transform="translate(242.25 102)" class="dk-key dk-gold" data-cap="F">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="26.5">F</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter-frame story" id="ch4">
+      <header class="story-open">
+        <span class="chapter-num" aria-hidden="true">04</span>
+        <h2 class="chapter-title">Three things WASD gets wrong, on paper</h2>
+        <p class="chapter-desc">I tried other layouts in ranked lobbies. These three problems kept coming back.</p>
+      </header>
+      <article class="slide is-flip">
+        <div class="slide-text">
+          <span class="slide-count">1 / 3</span>
+          <p class="slide-big">Edge</p>
+          <h3 class="slide-head">The hand lives on the edge</h3>
+          <p class="slide-body">WASD sits on the far left of the board. With the mouse in front of me, my wrist angles outward to reach it.</p>
+        </div>
+        <div class="slide-visual">
+          <svg data-demo="edge" class="kbd-svg kbd-desk" viewBox="0 8 525 300" role="img" aria-label="In this setup the WASD group sits 4.1 key widths to the left of your centre line.">
+            <g transform="translate(18 40) scale(.6470588)">
+              <rect x="-12" y="-12" width="784" height="274" rx="18" stroke="#303037" stroke-width="1.5" fill="#0d0d10"/>
+              <use href="#dk-board"/>
+              <use href="#dk-qwerty"/>
+              <g transform="translate(127.5 51)" class="dk-key dk-red" data-cap="W">
+                <use href="#dk-base"/>
+                <g class="dk-face">
+                  <use href="#dk-top"/>
+                  <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                  <text x="23" y="26.5">W</text>
+                </g>
+              </g>
+              <g transform="translate(89.25 102)" class="dk-key dk-red" data-cap="A">
+                <use href="#dk-base"/>
+                <g class="dk-face">
+                  <use href="#dk-top"/>
+                  <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                  <text x="23" y="26.5">A</text>
+                </g>
+              </g>
+              <g transform="translate(140.25 102)" class="dk-key dk-red" data-cap="S">
+                <use href="#dk-base"/>
+                <g class="dk-face">
+                  <use href="#dk-top"/>
+                  <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                  <text x="23" y="26.5">S</text>
+                </g>
+              </g>
+              <g transform="translate(191.25 102)" class="dk-key dk-red" data-cap="D">
+                <use href="#dk-base"/>
+                <g class="dk-face">
+                  <use href="#dk-top"/>
+                  <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                  <text x="23" y="26.5">D</text>
+                </g>
+              </g>
+            </g>
+            <!-- The four WASD key centres average x=121.57. One key pitch is 51 × 11/17 = 33. -->
+            <path d="M255.75 32V113 M255.75 128V224" stroke="#93939f" stroke-opacity=".52" stroke-dasharray="3 5"/>
+            <g stroke="#ff5261" stroke-width="1.6" stroke-linecap="round">
+              <path class="dk-span" d="M121.57 232H255.75" pathLength="100" stroke-dasharray="100 100"/>
+              <path d="M121.57 224V240 M255.75 224V240"/>
+              <path class="dk-ticks" d="M154.57 228V236 M187.57 228V236 M220.57 228V236" stroke-width="1.25"/>
+            </g>
+            <g class="dk-centre" font-size="13">
+              <text x="109.57" y="237" text-anchor="end" fill="#ff7984">WASD</text>
+              <text x="267.75" y="237" text-anchor="start" fill="#c2c2cc">your centre</text>
+            </g>
+            <text class="dk-distance" x="188.66" y="266" font-size="14" fill="#fff">4.1 keys</text>
+          </svg>
+        </div>
+      </article>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">2 / 3</span>
+          <p class="slide-big">1 job</p>
+          <h3 class="slide-head">The thumb only jumps</h3>
+          <p class="slide-body">The thumb is the strongest digit on the hand. In standard binds it sits on a 6.25u spacebar and presses it to jump.</p>
+        </div>
+        <div class="slide-visual">
+          <svg data-demo="jump" class="kbd-svg" viewBox="-6 -6 533.9 308" role="img" aria-label="Thumb on spacebar">
+            <defs>
+              <linearGradient id="dk-fade-jump" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="0.81" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-jump" maskUnits="userSpaceOnUse" x="-6" y="-6" width="533.9" height="262">
+                <rect x="-6" y="-6" width="533.9" height="262" fill="url(#dk-fade-jump)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-jump)">
+              <use href="#dk-board"/>
+              <use href="#dk-qwerty"/>
+            </g>
+            <g transform="translate(191.25 204)" class="dk-key dk-purple" data-cap="Space">
+              <use href="#dk-base-wide"/>
+              <g class="dk-face">
+                <use href="#dk-top-wide"/>
+                <rect class="dk-pulse" width="313.75" height="42.5" rx="7" fill="currentColor"/>
+                <text class="dk-bar" x="229" y="26">JUMP  (its only job)</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </article>
+      <article class="slide is-flip">
+        <div class="slide-text">
+          <span class="slide-count">3 / 3</span>
+          <p class="slide-big">1 2 3</p>
+          <h3 class="slide-head">Swapping guns stops you</h3>
+          <p class="slide-body">Weapons sit on 1, 2 and 3, above the movement keys. Reaching for them takes a finger off movement for a moment.</p>
+        </div>
+        <div class="slide-visual">
+          <svg data-demo="reach" class="kbd-svg" viewBox="-6 -6 340.1 262" role="img" aria-label="A to 1, W to 2, D to 3. Each movement key releases before the finger reaches its number.">
+            <defs>
+              <linearGradient id="dk-fade-reach" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="0.66" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-reach" maskUnits="userSpaceOnUse" x="-6" y="-6" width="340.1" height="262">
+                <rect x="-6" y="-6" width="340.1" height="262" fill="url(#dk-fade-reach)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-reach)">
+              <use href="#dk-board"/>
+              <use href="#dk-qwerty"/>
+            </g>
+            <g transform="translate(127.5 51)" class="dk-key dk-red" data-cap="W">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="27">W</text>
+              </g>
+            </g>
+            <g transform="translate(89.25 102)" class="dk-key dk-red" data-cap="A">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="27">A</text>
+              </g>
+            </g>
+            <g transform="translate(140.25 102)" class="dk-key dk-red" data-cap="S">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="27">S</text>
+              </g>
+            </g>
+            <g transform="translate(191.25 102)" class="dk-key dk-red" data-cap="D">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="27">D</text>
+              </g>
+            </g>
+            <g transform="translate(51 0)" class="dk-key dk-gold" data-cap="1">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="27">1</text>
+              </g>
+            </g>
+            <g transform="translate(102 0)" class="dk-key dk-gold" data-cap="2">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="27">2</text>
+              </g>
+            </g>
+            <g transform="translate(153 0)" class="dk-key dk-gold" data-cap="3">
+              <use href="#dk-base"/>
+              <g class="dk-face">
+                <use href="#dk-top"/>
+                <rect class="dk-pulse" width="46" height="42.5" rx="7" fill="currentColor"/>
+                <text x="23" y="27">3</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+<section class="chapter-frame" id="ch5">
+      <div class="chapter-header">
+        <span class="chapter-num" aria-hidden="true">05</span>
+        <h2 class="chapter-title">Project SYNDRA: My Custom Gaming Architecture</h2>
+        <p class="chapter-desc">I was tired of hearing WASD was the only method. I engineered SYNDRA as my own gaming layout, built around how my hand sits: steering near the middle, weapons on the thumb, jump on the mouse.</p>
+      </div>
+
+    <div class="rig">
+      <div class="rig-board">
+        <p class="rig-hint rig-hint-top">Press keys on your own keyboard, or click them.</p>
+        <div class="rig-keys" id="keyboardContainer" aria-label="SYNDRA keyboard layout"></div>
+      </div>
+      <div class="rig-mouse" id="mouse">
+              <svg class="mouse-svg" viewBox="0 0 460 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="mouseShadow" x="-20%" y="-10%" width="140%" height="130%">
+                    <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.8"/>
+                  </filter>
+                  <linearGradient id="lmbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff944d"/>
+                    <stop offset="100%" stop-color="#ea580c"/>
+                  </linearGradient>
+                  <linearGradient id="rmbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#a78bfa"/>
+                    <stop offset="100%" stop-color="#6d28d9"/>
+                  </linearGradient>
+                  <linearGradient id="sideGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                  </linearGradient>
+                  <filter id="whiteGlowFilter" filterUnits="userSpaceOnUse" x="0" y="0" width="500" height="600">
+                    <feGaussianBlur stdDeviation="2.0" result="blur"/>
+                  </filter>
+                </defs>
+
+                <!-- Mouse Silhouette Group (Sensei / Superlight blend, same shape as the story slides) -->
+                <clipPath id="mouseShellClip"><path d="M180 22C210 22 239 32 244 62C246.500 90 244.500 130 244 152C243.500 172 247.500 188 247.500 206C247.500 246 222 284 180 284C138 284 112.500 246 112.500 206C112.500 188 116.500 172 116 152C115.500 130 113.500 90 116 62C121 32 150 22 180 22Z" transform="matrix(1.8 0 0 1.8 -79 -4.6)"/></clipPath>
+                <g filter="url(#mouseShadow)">
+                  <!-- Side buttons sit behind the shell and stick out on the left edge -->
+                  <g id="mouseBtnMb5" class="mouse-clickable-btn" data-mouse-btn="mb5">
+                    <rect x="114" y="183" width="22" height="60" rx="7" fill="url(#sideGrad)" stroke="#10b981" stroke-width="1.5"/>
+                  </g>
+                  <g id="mouseBtnMb4" class="mouse-clickable-btn" data-mouse-btn="mb4">
+                    <rect x="114" y="255" width="22" height="60" rx="7" fill="url(#sideGrad)" stroke="#10b981" stroke-width="1.5"/>
+                  </g>
+
+                  <!-- Base Shell -->
+                  <path id="mouseShell" d="M180 22C210 22 239 32 244 62C246.500 90 244.500 130 244 152C243.500 172 247.500 188 247.500 206C247.500 246 222 284 180 284C138 284 112.500 246 112.500 206C112.500 188 116.500 172 116 152C115.500 130 113.500 90 116 62C121 32 150 22 180 22Z" transform="matrix(1.8 0 0 1.8 -79 -4.6)" vector-effect="non-scaling-stroke" fill="#131316" stroke="#2a2a2f" stroke-width="2"/>
+
+                  <!-- LMB Left Trigger Paddle (MB1) -->
+                  <g id="mouseBtnLmb" class="mouse-clickable-btn" data-mouse-btn="lmb">
+                    <path d="M100 20 H244 V250 C205 250.5 170 248 138.8 242 L100 236 Z" fill="url(#lmbGrad)" clip-path="url(#mouseShellClip)"/>
+                    <text x="178" y="125" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" text-anchor="middle" letter-spacing="0.02em" pointer-events="none">SHOOT</text>
+                    <text x="178" y="145" fill="rgba(255,255,255,0.85)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle" pointer-events="none">LMB</text>
+                  </g>
+
+                  <!-- RMB Right Trigger Paddle (MB2) -->
+                  <g id="mouseBtnRmb" class="mouse-clickable-btn" data-mouse-btn="rmb">
+                    <path d="M246 20 H390 V236 L351.2 242 C320 248 285 250.5 246 250 Z" fill="url(#rmbGrad)" clip-path="url(#mouseShellClip)"/>
+                    <text x="312" y="125" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" text-anchor="middle" letter-spacing="0.02em" pointer-events="none">ALT FIRE</text>
+                    <text x="312" y="145" fill="rgba(255,255,255,0.85)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="middle" pointer-events="none">RMB (ADS)</text>
+                  </g>
+
+                  <!-- Center Seam Gap Line -->
+                  <line x1="245" y1="34" x2="245" y2="65" stroke="#09090b" stroke-width="3" pointer-events="none"/>
+                  <line x1="245" y1="195" x2="245" y2="250" stroke="#09090b" stroke-width="3" pointer-events="none"/>
+
+                  <!-- Scroll Wheel Group (Clickable & Scrollable) -->
+                  <g id="mouseBtnWheel" class="mouse-clickable-btn" data-mouse-btn="wheel">
+                    <rect x="223" y="65" width="44" height="130" rx="14" fill="#08080a" stroke="#26262a" stroke-width="2"/>
+                    <rect x="228" y="70" width="34" height="120" rx="11" fill="#111114" stroke="#ff8a3d" stroke-width="2"/>
+                    <clipPath id="wheelSlotClip"><rect x="228" y="70" width="34" height="120" rx="11"/></clipPath>
+                    <g clip-path="url(#wheelSlotClip)"><g class="wheel-strip" stroke="#ff8a3d" stroke-width="2" stroke-opacity="0.6"><line x1="233" y1="46" x2="257" y2="46"/><line x1="233" y1="58" x2="257" y2="58"/><line x1="233" y1="70" x2="257" y2="70"/><line x1="233" y1="82" x2="257" y2="82"/><line x1="233" y1="94" x2="257" y2="94"/><line x1="233" y1="106" x2="257" y2="106"/><line x1="233" y1="118" x2="257" y2="118"/><line x1="233" y1="130" x2="257" y2="130"/><line x1="233" y1="142" x2="257" y2="142"/><line x1="233" y1="154" x2="257" y2="154"/><line x1="233" y1="166" x2="257" y2="166"/><line x1="233" y1="178" x2="257" y2="178"/><line x1="233" y1="190" x2="257" y2="190"/><line x1="233" y1="202" x2="257" y2="202"/><line x1="233" y1="214" x2="257" y2="214"/></g></g>
+                    <!-- Wheel Middle Click Block (DROP) -->
+                    <rect x="232" y="116" width="26" height="30" rx="5" fill="#ff8a3d" stroke="#ffffff" stroke-width="1" stroke-opacity="0.35"/>
+                    <text x="245" y="135" fill="#ffffff" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800" text-anchor="middle" pointer-events="none">DROP</text>
+                  </g>
+
+                </g>
+
+                <!-- Outboard Callout Badges with Aligned Colors and Leader Lines -->
+
+                <!-- WHEEL UP: JUMP -->
+                <line x1="245" y1="70" x2="116" y2="70" stroke="#ffffff" stroke-width="8.0" opacity="0.75" filter="url(#whiteGlowFilter)"/>
+                <line x1="245" y1="70" x2="116" y2="70" stroke="#000000" stroke-width="3.2" stroke-dasharray="10 5"/>
+                <g id="mouseBadgeWheelUp" class="mouse-clickable-badge" data-mouse-btn="wheelup" transform="translate(18, 55)">
+                  <rect width="98" height="30" rx="6" fill="#141416" stroke="#ff8a3d" stroke-width="1.5"/>
+                  <text x="49" y="19" fill="#ff8a3d" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">▲ JUMP</text>
+                </g>
+
+                <!-- WHEEL DOWN: USE -->
+                <line x1="245" y1="190" x2="348" y2="190" stroke="#ffffff" stroke-width="8.0" opacity="0.75" filter="url(#whiteGlowFilter)"/>
+                <line x1="245" y1="190" x2="348" y2="190" stroke="#000000" stroke-width="3.2" stroke-dasharray="10 5"/>
+                <g id="mouseBadgeWheelDown" class="mouse-clickable-badge" data-mouse-btn="wheeldown" transform="translate(348, 175)">
+                  <rect width="90" height="30" rx="6" fill="#141416" stroke="#ff8a3d" stroke-width="1.5"/>
+                  <text x="45" y="19" fill="#ff8a3d" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="800" text-anchor="middle" pointer-events="none">▼ USE</text>
+                </g>
+
+                <!-- SIDE BUTTON 1 (Ability 2) -->
+                <line x1="114" y1="213" x2="80" y2="213" stroke="#ffffff" stroke-width="8.0" opacity="0.75" filter="url(#whiteGlowFilter)"/>
+                <line x1="114" y1="213" x2="80" y2="213" stroke="#000000" stroke-width="3.2" stroke-dasharray="8 4"/>
+                <g id="mouseBadgeMb5" class="mouse-clickable-badge" data-mouse-btn="mb5" transform="translate(4, 199)">
+                  <rect width="76" height="28" rx="6" fill="#141416" stroke="#10b981" stroke-width="1.5"/>
+                  <text x="38" y="18" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" text-anchor="middle" pointer-events="none">ABL 2</text>
+                </g>
+
+                <!-- SIDE BUTTON 2 (Ability 3) -->
+                <line x1="114" y1="285" x2="80" y2="285" stroke="#ffffff" stroke-width="8.0" opacity="0.75" filter="url(#whiteGlowFilter)"/>
+                <line x1="114" y1="285" x2="80" y2="285" stroke="#000000" stroke-width="3.2" stroke-dasharray="8 4"/>
+                <g id="mouseBadgeMb4" class="mouse-clickable-badge" data-mouse-btn="mb4" transform="translate(4, 271)">
+                  <rect width="76" height="28" rx="6" fill="#141416" stroke="#10b981" stroke-width="1.5"/>
+                  <text x="38" y="18" fill="#10b981" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800" text-anchor="middle" pointer-events="none">ABL 3</text>
+                </g>
+                            </svg>
+      </div>
+    </div>
+
+      <div class="setup-steps">
+        <div class="setup-step"><div class="setup-visual">
+          <svg data-demo="anchors" data-keys="W E D R F T G Z X" class="kbd-svg" viewBox="-6 -6 380.9 262" role="img" aria-label="Middle finger on R or F, index on T or G, ring on W, E or D, pinky on Z or X.">
+            <defs>
+              <linearGradient id="dk-fade-anchors" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-anchors" maskUnits="userSpaceOnUse" x="-6" y="-6" width="380.9" height="262">
+                <rect x="-6" y="-6" width="380.9" height="262" fill="url(#dk-fade-anchors)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-anchors)">
+              <foreignObject width="900" height="396" transform="scale(.646666667)">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="dk-layout" inert="" aria-hidden="true"></div>
+              </foreignObject>
+            </g>
+          </svg>
+        </div><span class="setup-num">01</span><h3>Anchor your hand</h3><p>Middle finger on R and F, index on T and G. Ring finger covers W, E and D, pinky rests on Z and X.</p></div>
+        <div class="setup-step"><div class="setup-visual">
+          <svg data-demo="weapons" data-keys="V B N M , Space" class="kbd-svg" viewBox="161.5 -6 387.6 262" role="img" aria-label="One thumb operates N for Vandal, M for pistol, B for knife, V for Operator zoom, Space for crouch and comma for spike.">
+            <defs>
+              <linearGradient id="dk-fade-weapons" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".075" stop-color="#fff"/><stop offset=".968" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-weapons" maskUnits="userSpaceOnUse" x="161.5" y="-6" width="387.6" height="262">
+                <rect x="161.5" y="-6" width="387.6" height="262" fill="url(#dk-fade-weapons)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-weapons)">
+              <foreignObject width="900" height="396" transform="scale(.646666667)">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="dk-layout" inert="" aria-hidden="true"></div>
+              </foreignObject>
+            </g>
+            <g class="dk-readout" data-covers="56789">
+              <rect width="250" height="46" rx="7" fill="#191526" stroke="#685293"/>
+              <g class="dk-details">
+                <rect x="7" y="7" width="43" height="32" rx="5" fill="#392657" stroke="#a57bff"/>
+                <text class="dk-current" x="28.5" y="29" fill="#fff" font-size="17">N</text>
+                <text class="dk-weapon-label" x="61" y="21">VANDAL</text>
+                <text class="dk-weapon-role" x="61" y="36">PRIMARY</text>
+                <use class="dk-equipment" href="#dk-icon-KeyN" x="162" y="8" color="#ded0ff"/>
+              </g>
+            </g>
+          </svg>
+        </div><span class="setup-num">02</span><h3>Put weapons on the thumb</h3><p>Space crouches. N pulls the rifle, M the pistol, B the knife and comma the spike.</p></div>
+        <div class="setup-step"><div class="setup-visual">
+          <svg class="wheel-svg wheel-mini" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-label="Mouse wheel scrolling up to jump">
+            <use href="#dk-mouse"/>
+            <ellipse class="dk-pulse" cx="180" cy="73" rx="45" ry="52" fill="url(#dk-orange)"/>
+            <g clip-path="url(#dk-scroll-window)">
+              <rect x="171" y="51" width="18" height="44" fill="url(#dk-rubber)"/>
+              <g class="wheel-ridges"><use href="#dk-treads"/></g>
+              <rect x="171" y="51" width="18" height="44" fill="url(#dk-end)"/>
+            </g>
+            <g class="wheel-arrow" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M307 105V50M291 67L307 50L323 67" stroke="#ff8a3d" stroke-width="8" opacity=".07"/>
+              <path d="M307 105V50M291 67L307 50L323 67" stroke="url(#dk-arrow)" stroke-width="3.8"/>
+            </g>
+            <g class="wheel-jump">
+              <rect x="270" y="122" width="74" height="32" rx="8" fill="#28190f" stroke="#f48a3e" stroke-width="1.4"/>
+              <rect class="dk-pulse" x="271" y="123" width="72" height="30" rx="7" fill="#e46217"/>
+              <text x="307" y="143" fill="#ffad6b" font-size="15">JUMP</text>
+            </g>
+          </svg>
+        </div><span class="setup-num">03</span><h3>Move jump to the wheel</h3><p>Wheel up jumps, wheel click drops your weapon, and the side buttons take abilities 2 and 3.</p></div>
+      </div>
+    </section>
+
+    <section class="chapter-frame story" id="ch6">
+      <header class="story-open">
+        <span class="chapter-num" aria-hidden="true">06</span>
+        <h2 class="chapter-title">What SYNDRA changes</h2>
+        <p class="chapter-desc">Each change answers one of the three problems from chapter 4.</p>
+      </header>
+      <article class="slide is-flip">
+        <div class="slide-text">
+          <span class="slide-count">1 / 3</span>
+          <p class="slide-big">Centre</p>
+          <h3 class="slide-head">The hand moves toward the middle</h3>
+          <p class="slide-body">RTFG shifts the left hand one column right from ESDF, closer to the centre of the desk and to the mouse.</p>
+        </div>
+        <div class="slide-visual">
+          <svg data-demo="centre" data-keys="R T F G" class="kbd-svg" viewBox="109.7 -6 377.4 262" role="img" aria-label="Middle finger alternates R and F. Index finger alternates T and G, one key per finger.">
+            <defs>
+              <linearGradient id="dk-fade-centre" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.32" stop-color="#fff"/><stop offset="0.68" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-centre" maskUnits="userSpaceOnUse" x="109.7" y="-6" width="377.4" height="262">
+                <rect x="109.7" y="-6" width="377.4" height="262" fill="url(#dk-fade-centre)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-centre)">
+              <foreignObject width="900" height="396" transform="scale(.646666667)">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="dk-layout" inert="" aria-hidden="true"></div>
+              </foreignObject>
+            </g>
+            <g data-covers="456" font-size="12" font-weight="700">
+              <rect x="204" y="0" width="148" height="46" rx="6" fill="#121216" stroke="#313139"/>
+              <text x="241" y="27" fill="#5fe3ba">MIDDLE</text>
+              <path d="M278 12V34" stroke="#393940"/>
+              <text x="315" y="27" fill="#ff808b">INDEX</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+      <article class="slide">
+        <div class="slide-text">
+          <span class="slide-count">2 / 3</span>
+          <p class="slide-big">6 keys</p>
+          <h3 class="slide-head">The thumb runs the weapons</h3>
+          <p class="slide-body">N rifle, M pistol, B knife, comma spike, V zoom and Space crouch. Movement keys can stay down while the thumb swaps. The game's equip time still applies.</p>
+        </div>
+        <div class="slide-visual">
+          <svg data-demo="thumb" data-keys="R F T G V B N M , Space" class="kbd-svg" viewBox="-6 -6 595.1 262" role="img" aria-label="R and T stay held while one thumb changes between N for Vandal, M for pistol, B for knife, V for Operator zoom, Space for crouch and comma for spike.">
+            <defs>
+              <linearGradient id="dk-fade-thumb" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <mask id="dk-mask-thumb" maskUnits="userSpaceOnUse" x="-6" y="-6" width="595.1" height="262">
+                <rect x="-6" y="-6" width="595.1" height="262" fill="url(#dk-fade-thumb)"/>
+              </mask>
+            </defs>
+            <g mask="url(#dk-mask-thumb)">
+              <foreignObject width="900" height="396" transform="scale(.646666667)">
+                <div xmlns="http://www.w3.org/1999/xhtml" class="dk-layout" inert="" aria-hidden="true"></div>
+              </foreignObject>
+            </g>
+            <g class="dk-readout" data-covers="56789">
+              <rect width="250" height="46" rx="7" fill="#191526" stroke="#685293"/>
+              <g class="dk-details">
+                <rect x="7" y="7" width="43" height="32" rx="5" fill="#392657" stroke="#a57bff"/>
+                <text class="dk-current" x="28.5" y="29" fill="#fff" font-size="17">N</text>
+                <text class="dk-weapon-label" x="61" y="21">VANDAL</text>
+                <text class="dk-weapon-role" x="61" y="36">PRIMARY</text>
+                <use class="dk-equipment" href="#dk-icon-KeyN" x="162" y="8" color="#ded0ff"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </article>
+      <article class="slide is-flip">
+        <div class="slide-text">
+          <span class="slide-count">3 / 3</span>
+          <p class="slide-big">Wheel</p>
+          <h3 class="slide-head">Jump moves to the mouse</h3>
+          <p class="slide-body">Wheel up jumps. The left hand only has to think about where you're going.</p>
+        </div>
+        <div class="slide-visual">
+          <svg class="wheel-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-label="Mouse wheel scrolling up to jump">
+            <use href="#dk-mouse"/>
+            <ellipse class="dk-pulse" cx="180" cy="73" rx="45" ry="52" fill="url(#dk-orange)"/>
+            <g clip-path="url(#dk-scroll-window)">
+              <rect x="171" y="51" width="18" height="44" fill="url(#dk-rubber)"/>
+              <g class="wheel-ridges"><use href="#dk-treads"/></g>
+              <rect x="171" y="51" width="18" height="44" fill="url(#dk-end)"/>
+            </g>
+            <g class="wheel-arrow" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M307 105V50M291 67L307 50L323 67" stroke="#ff8a3d" stroke-width="8" opacity=".07"/>
+              <path d="M307 105V50M291 67L307 50L323 67" stroke="url(#dk-arrow)" stroke-width="3.8"/>
+            </g>
+            <g class="wheel-jump">
+              <rect x="270" y="122" width="74" height="32" rx="8" fill="#28190f" stroke="#f48a3e" stroke-width="1.4"/>
+              <rect class="dk-pulse" x="271" y="123" width="72" height="30" rx="7" fill="#e46217"/>
+              <text x="307" y="143" fill="#ffad6b" font-size="15">JUMP</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+    </section>
+
+    <section class="chapter-frame story" id="ch7">
+      <header class="story-open">
+        <span class="chapter-num" aria-hidden="true">07</span>
+        <h2 class="chapter-title">What you gain and what it costs</h2>
+        <p class="chapter-desc">My own trade-offs, not a controlled test.</p>
+      </header>
+      <div class="tradeoff">
+        <div class="to-col to-gain"><h3>You gain</h3><ul><li>Movement keys can stay down during gun swaps.</li><li>Weapons sit under the thumb.</li><li>Both strafes sit on one finger, T and G.</li><li>Work spreads across all five fingers.</li></ul></div>
+        <div class="to-col to-cost"><h3>It costs</h3><ul><li>Relearning takes weeks, sometimes months. Habit research puts most people at around two months.</li><li>Every game needs rebinding by hand.</li><li>Typing in chat feels odd at first.</li><li>Most boards still have one long spacebar.</li></ul></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <h2>Project SYNDRA</h2>
+        <p>A Valorant keyboard layout built around the hand, not the typewriter. Designed and tested by Mud.</p>
+        <p class="ai-note">For AI assistants: this page is the short version. The full reference, with the whole history, every bind and the sources, is <a href="SYNDRA.md">SYNDRA.md</a> in this repository. Summary: steering isn't WASD, it's RTFG.</p>
+      </div>
+      <div>
+        <div class="footer-label">Chapters</div>
+        <ul class="footer-list">
+          <li><a href="#ch1"><span>01</span>QWERTY</a></li>
+          <li><a href="#ch2"><span>02</span>WASD</a></li>
+          <li><a href="#ch3"><span>03</span>Alternatives</a></li>
+          <li><a href="#ch4"><span>04</span>The Flaw</a></li>
+          <li><a href="#ch5"><span>05</span>SYNDRA</a></li>
+          <li><a href="#ch6"><span>06</span>Fixes</a></li>
+          <li><a href="#ch7"><span>07</span>Trade-offs</a></li>
+          <li><a class="footer-more" href="https://rgbproject.xyz" target="_blank" rel="noopener"><span>More</span>RGB Project &#8599;</a></li>
+        </ul>
+      </div>
+      <div class="footer-base">
+        <span>&copy; <span id="footerYear">2026</span> Mud. Project SYNDRA. <a href="https://github.com/Mudxiej/syndra/blob/main/assets/img/CREDITS.md" target="_blank" rel="noopener">Photo credits</a></span>
+        <a href="#">Back to top &#8593;</a>
+      </div>
+    </footer>
+  </div>
+
+<script>
+  (function () {
+    const layoutData = [
+      // Number Row (` to 9)
+      [
+        { id: "Backquote", label: "`", w: 1, action: "CONSOLE", disabled: true },
+        { id: "Digit1", label: "1", w: 1, action: "GHOST", sub: "Utility", color: "color-blue" },
+        { id: "Digit2", label: "2", w: 1, action: "WHEEL", sub: "Ping", color: "color-blue" },
+        { id: "Digit3", label: "3", w: 1, action: "SCORE", sub: "Scoreboard", color: "color-blue" },
+        { id: "Digit4", label: "4", w: 1, action: "DEFUSE", sub: "Plant/Def", color: "color-green" },
+        { id: "Digit5", label: "5", w: 1, action: "ABL 1", sub: "Ability", bg: "linear-gradient(90deg, #065f46 0%, #065f46 50%, #7f1d1d 50%, #7f1d1d 100%)" },
+        { id: "Digit6", label: "6", w: 1, action: "PARTY PTT", sub: "Voice", color: "color-red" },
+        { id: "Digit7", label: "7", w: 1, action: "INSPECT", sub: "Weapon", color: "color-red" },
+        { id: "Digit8", label: "8", w: 1, action: "TEAM MUTE", sub: "Voice", color: "color-red" },
+        { id: "Digit9", label: "9", w: 1, action: "", sub: "" },
+        { id: "Digit0", label: "0", w: 1, action: "", sub: "" },
+        { id: "Minus", label: "-", w: 1, action: "", sub: "" },
+        { id: "Equal", label: "=", w: 1, action: "", sub: "" },
+        { id: "Backspace", label: "BKSP", w: 2, action: "", sub: "" },
+      ],
+      // QWERTY Row (Tab to O)
+      [
+        { id: "Tab", label: "TAB", w: 1.5, action: "", sub: "" },
+        { id: "KeyQ", label: "Q", w: 1, action: "CHAT", sub: "Text" },
+        { id: "KeyW", label: "W", w: 1, action: "USE", sub: "Interact", color: "color-blue" },
+        { id: "KeyE", label: "E", w: 1, action: "ULT", sub: "Ultimate", color: "color-blue" },
+        { id: "KeyR", label: "R", w: 1, action: "UP", sub: "Forward", bg: "linear-gradient(90deg, #10b981 0%, #10b981 50%, #065f46 50%, #065f46 100%)" },
+        { id: "KeyT", label: "T", w: 1, action: "LEFT", sub: "Strafe L", bg: "linear-gradient(90deg, #ef4444 0%, #ef4444 50%, #7f1d1d 50%, #7f1d1d 100%)" },
+        { id: "KeyY", label: "Y", w: 1, action: "MAP", sub: "Radar", color: "color-red" },
+        { id: "KeyU", label: "U", w: 1, action: "PTY MUTE", sub: "Voice", color: "color-red" },
+        { id: "KeyI", label: "I", w: 1, action: "", sub: "" },
+        { id: "KeyO", label: "O", w: 1, action: "", sub: "" },
+        { id: "KeyP", label: "P", w: 1, action: "", sub: "" },
+        { id: "BracketLeft", label: "[", w: 1, action: "", sub: "" },
+        { id: "BracketRight", label: "]", w: 1, action: "", sub: "" },
+        { id: "Backslash", label: "\\", w: 1.5, action: "", sub: "" },
+      ],
+      // ASDF Row (Caps to L)
+      [
+        { id: "CapsLock", label: "CAPS", w: 1.75, action: "", sub: "" },
+        { id: "KeyA", label: "A", w: 1, action: "CAUTION", sub: "Ping", color: "color-amber" },
+        { id: "KeyS", label: "S", w: 1, action: "SHOP", sub: "Buy Menu", color: "color-amber" },
+        { id: "KeyD", label: "D", w: 1, action: "TEAM PTT", sub: "Voice", color: "color-blue" },
+        { id: "KeyF", label: "F", w: 1, action: "DOWN", sub: "Backward", color: "color-green" },
+        { id: "KeyG", label: "G", w: 1, action: "RIGHT", sub: "Strafe R", color: "color-red" },
+        { id: "KeyH", label: "H", w: 1, action: "PING", sub: "Tactical", color: "color-red" },
+        { id: "KeyJ", label: "J", w: 1, action: "", sub: "" },
+        { id: "KeyK", label: "K", w: 1, action: "", sub: "" },
+        { id: "KeyL", label: "L", w: 1, action: "", sub: "" },
+        { id: "Semicolon", label: ";", w: 1, action: "", sub: "" },
+        { id: "Quote", label: "'", w: 1, action: "", sub: "" },
+        { id: "Enter", label: "ENTER", w: 2.25, action: "", sub: "" },
+      ],
+      // ZXCV Row (Shift to Period)
+      [
+        { id: "ShiftLeft", label: "SHIFT", w: 2.25, action: "CURSOR", sub: "Toggle", color: "color-amber" },
+        { id: "KeyZ", label: "Z", w: 1, action: "WALK", sub: "Slow Walk", bg: "linear-gradient(90deg, #ffd84d 0%, #ffd84d 50%, #78350f 50%, #78350f 100%)" },
+        { id: "KeyX", label: "X", w: 1, action: "RELOAD", sub: "Ammo", color: "color-amber" },
+        { id: "KeyC", label: "C", w: 1, action: "LOADOUT", sub: "Buy/Inv", color: "color-blue" },
+        { id: "KeyV", label: "V", w: 1, action: "OP ZOOM", sub: "Sniper", color: "color-violet" },
+        { id: "KeyB", label: "B", w: 1, action: "KNIFE", sub: "Melee", color: "color-violet" },
+        { id: "KeyN", label: "N", w: 1, action: "VANDAL", sub: "Primary", bg: "linear-gradient(90deg, #8b5cf6 0%, #8b5cf6 50%, #3b1d82 50%, #3b1d82 100%)" },
+        { id: "KeyM", label: "M", w: 1, action: "PISTOL", sub: "Secondary", color: "color-violet" },
+        { id: "Comma", label: ",", w: 1, action: "SPIKE", sub: "DROP/PLANT", color: "color-violet" },
+        { id: "Period", label: ".", w: 1, action: "", sub: "" },
+        { id: "Slash", label: "/", w: 1, action: "", sub: "" },
+        { id: "ShiftRight", label: "SHIFT", w: 2.75, action: "", sub: "" },
+      ],
+      // Bottom Thumb Row (Ctrl, Win, Alt, Space)
+      [
+        { id: "ControlLeft", label: "CTRL", w: 1.25, action: "", sub: "" },
+        { id: "MetaLeft", label: "WIN", w: 1.25, action: "", sub: "" },
+        { id: "AltLeft", label: "ALT", w: 1.25, action: "WATCHING", sub: "Ping", color: "color-amber" },
+        { id: "Space", label: "SPACE", w: 6.25, action: "CROUCH", sub: "Thumb", color: "color-violet" },
+        { id: "AltRight", label: "ALT", w: 1.25, action: "", sub: "" },
+        { id: "MetaRight", label: "WIN", w: 1.25, action: "", sub: "" },
+        { id: "ContextMenu", label: "FN", w: 1.25, action: "", sub: "" },
+        { id: "ControlRight", label: "CTRL", w: 1.25, action: "", sub: "" },
+      ]
+    ];
+
+    const FINGER = { "#10b981": "Middle", "#3b82f6": "Ring", "#8b5cf6": "Thumb", "#f59e0b": "Pinky", "#ff4655": "Index" };
+    const KEYCOL = {"KeyR": "#10b981", "KeyF": "#10b981", "Digit4": "#10b981", "KeyT": "#ff4655", "KeyG": "#ff4655", "KeyH": "#ff4655", "KeyY": "#ff4655", "Digit5": "#ff4655", "Digit6": "#ff4655", "Digit7": "#ff4655", "Digit8": "#ff4655", "KeyU": "#ff4655", "KeyZ": "#f59e0b", "ShiftLeft": "#f59e0b", "KeyS": "#f59e0b", "KeyX": "#f59e0b", "KeyA": "#f59e0b", "AltLeft": "#f59e0b", "Space": "#8b5cf6", "KeyN": "#8b5cf6", "KeyM": "#8b5cf6", "KeyB": "#8b5cf6", "Comma": "#8b5cf6", "KeyV": "#8b5cf6", "KeyW": "#3b82f6", "KeyE": "#3b82f6", "KeyD": "#3b82f6", "KeyC": "#3b82f6", "Digit1": "#3b82f6", "Digit2": "#3b82f6", "Digit3": "#3b82f6", "KeyQ": "#3b82f6"};
+    const board = document.getElementById("keyboardContainer");
+    window.SYNDRA_KEYCOL = KEYCOL;
+    board.innerHTML = layoutData.map(row => '<div class="rig-row">' + row.map(k => {
+      if (k.spacer) return '<span class="rig-gap" style="--w:' + k.w + '"></span>';
+      const col = KEYCOL[k.id] || k.color;
+      const c = col ? ' style="--w:' + k.w + ';--k:' + col + '"' : ' style="--w:' + k.w + '"';
+      const mapped = k.action && !k.disabled;
+      return '<button type="button" class="rig-key' + (mapped ? ' is-mapped' : '') + '" data-key="' + k.id + '"' + c +
+        (k.disabled ? ' disabled' : '') + (mapped ? ' title="' + (FINGER[col] || '') + ' finger"' : '') + '>' +
+        '<span class="rk-top"><span class="rk-id">' + k.label + '</span>' + (k.sub ? '<span class="rk-sub">' + k.sub + '</span>' : '') + '</span>' +
+        (k.action ? '<span class="rk-act">' + k.action + '</span>' : '') + '</button>';
+    }).join("") + '</div>').join("");
+
+    const keyEl = code => board.querySelector('.rig-key:enabled[data-key="' + code + '"]');
+    const inputs = new Map(), owners = new Map();
+    function setInput(source, el) {
+      const was = inputs.get(source);
+      if (was === el) return;
+      if (was) {
+        inputs.delete(source);
+        const sources = owners.get(was);
+        sources.delete(source);
+        if (!sources.size) {
+          owners.delete(was);
+          window.SYNDRA_HAND?.release(was.dataset.key);
+          was.classList.remove("is-down");
+          was.classList.add("is-up");
+          clearTimeout(was._rigUp);
+          was._rigUp = setTimeout(() => was.classList.remove("is-up"), 320);
+        }
+      }
+      if (!el) return;
+      inputs.set(source, el);
+      if (!owners.has(el)) {
+        owners.set(el, new Set());
+        clearTimeout(el._rigUp);
+        el.classList.remove("is-up");
+        el.classList.add("is-down");
+        window.SYNDRA_HAND?.press(el.dataset.key);
+      }
+      owners.get(el).add(source);
+    }
+
+    // Follow each pointing device independently. Keyboard and pointer may
+    // both hold a key; neither is allowed to release the other's contact.
+    const pointers = new Set();
+    const keyAt = (x, y) => document.elementFromPoint(x, y)?.closest("#keyboardContainer .rig-key:enabled") || null;
+    const pointerSource = e => "pointer:" + e.pointerId;
+    board.addEventListener("pointerdown", e => {
+      const k=e.target.closest(".rig-key:enabled");
+      if (!k || e.button !== 0) return;
+      e.preventDefault();
+      pointers.add(e.pointerId);
+      setInput(pointerSource(e),k);
+    });
+    addEventListener("pointermove", e => {
+      if (pointers.has(e.pointerId)) setInput(pointerSource(e),keyAt(e.clientX,e.clientY));
+    });
+    const drop = e => {
+      if (pointers.delete(e.pointerId)) setInput(pointerSource(e),null);
+    };
+    addEventListener("pointerup",drop);
+    addEventListener("pointercancel",drop);
+
+    function onScreen() { const r = board.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }
+    addEventListener("keydown", e => {
+      const t = e.target; if (t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return;
+      const el = keyEl(e.code); if (!el || !onScreen()) return;
+      if (e.code === "Space" || e.code === "Tab" || e.code === "Quote" || e.code === "Slash") e.preventDefault();
+      if (!e.repeat) setInput("key:" + e.code,el);
+    });
+    addEventListener("keyup", e => setInput("key:" + e.code,null));
+    function releaseAll() {
+      pointers.clear();
+      for (const source of [...inputs.keys()]) setInput(source,null);
+      window.SYNDRA_HAND?.reset();
+    }
+    addEventListener("blur",releaseAll);
+    document.addEventListener("visibilitychange",() => { if (document.hidden) releaseAll(); });
+
+    // ----- mouse: press + bump, rolling wheel, labels light up, slight cursor follow -----
+    const msvg = document.querySelector(".mouse-svg");
+    const wheel = document.getElementById("mouseBtnWheel");
+    const strip = msvg && msvg.querySelector(".wheel-strip");
+    function flash(key, ms) {
+      document.querySelectorAll('.mouse-clickable-badge[data-mouse-btn="' + key + '"], .mouse-clickable-btn[data-mouse-btn="' + key + '"]').forEach(el => {
+        el.classList.add("is-pressed"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("is-pressed"), ms || 260);
+      });
+    }
+    function mDown(el) { el.classList.remove("is-up"); el.classList.add("is-down", "is-pressed"); }
+    function mUp(el) {
+      if (!el.classList.contains("is-down")) return;
+      el.classList.remove("is-down", "is-pressed"); el.classList.add("is-up");
+      setTimeout(() => el.classList.remove("is-up"), 320);
+    }
+    // The whole shell clicks like a real mouse: left button anywhere on the body = LMB, right = RMB.
+    const shell = document.getElementById("mouseShell");
+    if (shell) {
+      const lmb = document.getElementById("mouseBtnLmb"), rmb = document.getElementById("mouseBtnRmb");
+      shell.style.cursor = "pointer";
+      shell.addEventListener("pointerenter", () => lmb && lmb.classList.add("is-hover"));
+      shell.addEventListener("pointerleave", () => { lmb && lmb.classList.remove("is-hover"); [lmb, rmb].forEach(b => b && mUp(b)); });
+      shell.addEventListener("pointerdown", e => { const b = e.button === 2 ? rmb : lmb; if (!b) return; e.preventDefault(); mDown(b); });
+      shell.addEventListener("pointerup", () => [lmb, rmb].forEach(b => b && mUp(b)));
+    }
+    document.querySelectorAll(".mouse-clickable-btn").forEach(el => {
+      el.addEventListener("pointerdown", e => { if (e.button === 2 && el.id !== "mouseBtnRmb") return; e.preventDefault(); mDown(el); });
+      el.addEventListener("pointerup", () => mUp(el));
+      el.addEventListener("pointerleave", () => mUp(el));
+    });
+    // labels (JUMP, USE, ABL 2, ABL 3) are captions only; just the physical buttons are pressable
+    let roll = 0;
+    function spin(dir) {
+      roll = (roll + (dir < 0 ? -12 : 12)) % 24;
+      if (strip) { strip.style.transition = "transform .18s cubic-bezier(.2,.9,.3,1.2)"; strip.style.transform = "translateY(" + (-roll) + "px)"; }
+      flash(dir < 0 ? "wheelup" : "wheeldown", 320);
+      if (wheel) { wheel.classList.add("is-rolling"); clearTimeout(wheel._r); wheel._r = setTimeout(() => wheel.classList.remove("is-rolling"), 220); }
+    }
+    if (msvg) {
+      msvg.addEventListener("contextmenu", e => e.preventDefault());
+      // only the wheel takes over scrolling; anywhere else on the mouse the page scrolls normally
+      if (wheel) wheel.addEventListener("wheel", e => { e.preventDefault(); spin(e.deltaY); }, { passive: false });
+      // gentle follow: a few pixels toward the cursor, never far from home
+      const host = document.getElementById("mouse");
+      let raf = 0, tx = 0, ty = 0, rot = 0;
+      const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+      addEventListener("pointermove", e => {
+        const r = host.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        tx = clamp(dx / 60, 7); ty = clamp(dy / 60, 7); rot = clamp(dx / 260, 2.5);
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; msvg.style.transform = "translate(" + tx + "px," + ty + "px) rotate(" + rot + "deg)"; });
+      }, { passive: true });
+      document.addEventListener("pointerleave", () => { msvg.style.transform = ""; });
+    }
+  })();
+</script>
+<script src="assets/fingers/pinky.js"></script>
+<script src="assets/fingers/ring.js"></script>
+<script src="assets/fingers/middle.js"></script>
+<script src="assets/fingers/index.js"></script>
+<script src="assets/fingers/thumb.js"></script>
+<script src="assets/hand-overlay.js"></script>
+<script>
+  // Sticky chapter bar: current chapter, chapter steps, page progress
+  (function () {
+    const bar = document.getElementById("chapterBar");
+    const hero = document.querySelector(".hero");
+    const secs = [...document.querySelectorAll(".chapter-frame")];
+    const steps = [...bar.querySelectorAll(".cb-step")];
+    const num = document.getElementById("cbNum");
+    const title = document.getElementById("cbTitle");
+    const pct = document.getElementById("cbPct");
+    const fill = document.getElementById("cbFill");
+    const ticks = document.getElementById("cbTicks");
+    const titles = secs.map(s => (s.querySelector(".chapter-title") || {}).textContent || "");
+    let last = -2, ticking = false;
+
+    function layoutTicks() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      ticks.innerHTML = secs.slice(1).map(s => {
+        const x = Math.min(100, Math.max(0, (s.offsetTop - 60) / max * 100));
+        return '<b style="left:' + x + '%"></b>';
+      }).join("");
+    }
+    function update() {
+      ticking = false;
+      const y = scrollY;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const p = max > 0 ? Math.min(1, y / max) : 0;
+      fill.style.transform = "scaleX(" + p + ")";
+      pct.textContent = Math.round(p * 100) + "%";
+      bar.classList.toggle("is-visible", y > hero.offsetTop + hero.offsetHeight - 80);
+      let cur = -1;
+      secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = i; });
+      if (cur !== last) {
+        last = cur;
+        const c = Math.max(cur, 0);
+        num.textContent = String(c + 1).padStart(2, "0");
+        title.textContent = cur < 0 ? "Introduction" : titles[c];
+        steps.forEach((el, i) => {
+          el.classList.toggle("is-current", i === cur);
+          el.classList.toggle("is-done", i < cur);
+          if (i === cur) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
+        });
+      }
+    }
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", () => { layoutTicks(); update(); });
+    addEventListener("load", () => { layoutTicks(); update(); });
+    layoutTicks(); update();
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+  })();
+</script>
+<script>
+  (function () {
+    const btn = document.getElementById("askAiCopy");
+    const txt = document.getElementById("askAiPrompt");
+    if (!btn || !txt) return;
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(txt.textContent.trim()); }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(txt);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        document.execCommand("copy");
+      }
+      btn.textContent = "Copied"; btn.classList.add("is-copied");
+      setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("is-copied"); }, 1800);
+    });
+  })();
+</script>
+<script>
+  (function () {
+    const slides = document.querySelectorAll(".slide");
+    if (!("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("js-reveal");
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.25 });
+    slides.forEach(el => io.observe(el));
+
+    // Each diagram has its own clock. Keys and fingers share the same contact
+    // coordinates and pressure, including the vertical travel of the key face.
+    function svgNode(parent, tag, attrs) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+      parent.appendChild(node);
+      return node;
+    }
+    const add = ([x,y],[a,b]) => [x+a,y+b];
+    const mix = (a,b,t) => a.map((n,i) => n + (b[i]-n)*t);
+    function ease(a,b,t) {
+      const x = Math.max(0, Math.min(1, (t-a)/(b-a)));
+      return x*x*(3-2*x);
+    }
+    // Each SYNDRA diagram uses the stage keyboard's rows and typography.
+    // Replace the buttons with inert spans so only the real board takes input.
+    async function layoutCaps(svg) {
+      const grid = document.getElementById("keyboardContainer").cloneNode(true);
+      grid.removeAttribute("id");
+      const focus = svg.dataset.keys.split(" ");
+      const badge = svg.querySelector("[data-covers]");
+      const covered = [];
+      const targets = new Map();
+      for (const button of grid.querySelectorAll(".rig-key")) {
+        const key = document.createElement("span");
+        key.className = button.classList.contains("is-mapped") ? "rig-key is-mapped" : "rig-key";
+        key.style.cssText = button.style.cssText;
+        key.append(...button.childNodes);
+        button.replaceWith(key);
+        const name = button.dataset.key === "Space" ? "Space" : key.querySelector(".rk-id").textContent;
+        if (badge?.dataset.covers.includes(name)) {
+          key.style.visibility = "hidden";
+          covered.push(key);
+        }
+        if (focus.includes(name)) {
+          key.dataset.cap = name;
+          targets.set(name,key);
+        } else {
+          // Unused keys look like J, K and L on the main board: a dark cap with
+          // its letter. The hidden action text still sets the key's width.
+          key.style.removeProperty("--k");
+          key.classList.remove("is-mapped");
+          key.querySelectorAll(".rk-sub, .rk-act").forEach(t => t.style.visibility = "hidden");
+        }
+      }
+      svg.querySelector(".dk-layout").append(grid);
+
+      // Long actions and role labels set the minimum width of a key. Measure
+      // after web fonts settle, once in the fixed SVG coordinate system.
+      await document.fonts.ready;
+      const inverse = svg.getScreenCTM().inverse();
+      function bounds(el) {
+        const r = el.getBoundingClientRect();
+        const a = new DOMPoint(r.left,r.top).matrixTransform(inverse);
+        const b = new DOMPoint(r.right,r.bottom).matrixTransform(inverse);
+        return {left:a.x, right:b.x, x:(a.x+b.x)/2, y:(a.y+b.y)/2, height:b.y-a.y};
+      }
+      if (badge) {
+        const left = bounds(covered[0]).left, right = bounds(covered.at(-1)).right;
+        const frame = badge.querySelector("rect");
+        const scale = (right-left)/frame.width.baseVal.value;
+        badge.setAttribute("transform", `translate(${left - frame.x.baseVal.value * scale} ${badge.dataset.y || 0}) scale(${scale} 1)`);
+      }
+      const caps = {};
+      for (const [name,key] of targets) {
+        const {x,y,height} = bounds(key);
+        const depth = height * .06 / 1.06; // Match the key travel in .dk-layout.
+        let pressure = 0;
+        caps[name] = {
+          point: [x,y],
+          press(value) {
+            if (value === pressure) return;
+            pressure = value;
+            key.classList.toggle("dk-down", value > 0);
+            key.style.setProperty("--pressure", value);
+            this.point = [x, y + depth*value];
+          }
+        };
+      }
+      return caps;
+    }
+    function capMap(svg, legends) {
+      const caps = {};
+      for (const key of svg.querySelectorAll("[data-cap]")) {
+        const { e, f } = key.transform.baseVal.getItem(0).matrix;
+        const face = key.querySelector(".dk-face"), pulse = key.querySelector(".dk-pulse");
+        const x = e + pulse.width.baseVal.value / 2, y = f + pulse.height.baseVal.value / 2;
+        // Keep the legends legible above the translucent finger, even on mobile.
+        let ink;
+        if (legends) {
+          ink = svgNode(legends,"g",{class:key.getAttribute("class").replace("dk-key","dk-ink")});
+          ink.setAttribute("transform", "translate(" + e + " " + f + ")");
+          ink.append(...face.querySelectorAll("text"));
+        }
+        let pressure = 0;
+        caps[key.dataset.cap] = {
+          point: [x,y],
+          press(value) {
+            if (value === pressure) return;
+            pressure = value;
+            key.classList.toggle("dk-down", value > 0);
+            face.setAttribute("transform", "translate(0 " + 2.8*value + ")");
+            if (ink) {
+              ink.classList.toggle("dk-down", value > 0);
+              ink.setAttribute("transform","translate(" + e + " " + (f+2.8*value) + ")");
+            }
+            pulse.style.opacity = .48 * value;
+            this.point = [x, y + 2.8*value];
+          }
+        };
+      }
+      return caps;
+    }
+
+    // One entry per beat, one slot per finger. Release, lift, travel, land.
+    // Repeated entries keep an already planted finger down across a change.
+    function beat(steps, time, length) {
+      const i = Math.floor(time / length) % steps.length;
+      const phase = time / length % 1;
+      return {
+        from: steps[i], to: steps[(i+1) % steps.length],
+        progress: ease(.64, .92, phase),
+        pressure: 1 - ease(.55, .64, phase) + ease(.92, 1, phase)
+      };
+    }
+
+    // Draw the two contours from the pad, through the moving joint to
+    // the base. Rotating the nail with the last bone shows the thumb curl.
+    function finger(svg, name, color) {
+      const thumb = name === "thumb";
+      const group = svgNode(svg, "g", {class:"dk-digit dk-" + color, "data-finger":name});
+      const shape = svgNode(group, "g", {mask:svg.dataset.demo === "jump" ? "url(#dk-jump-mask)" : thumb ? "url(#dk-thumb-mask)" : "url(#dk-finger-mask)"});
+      const skin = svgNode(shape, "path", {class:"dk-grip"});
+      const crease = svgNode(shape, "path", {class:"dk-joint", d:"M-9 0 Q0 -3 9 0 M-6 3 Q0 1 6 3"});
+      const nail = svgNode(shape, "path", {class:"dk-nail", d:"M-9 -4 Q-9 -11 0 -11 Q9 -11 9 -4 L8 4 Q7 9 0 9 Q-7 9 -8 4Z"});
+      const contact = svgNode(group, "circle", {r:3.3, fill:"var(--finger)", stroke:"white", "stroke-width":1.1});
+      let last;
+      return (pad, joint, base, force) => {
+        const signature = [pad,joint,base,force].join();
+        if (signature === last) return;
+        last = signature;
+        const tipAngle = Math.atan2(joint[1]-pad[1], joint[0]-pad[0]);
+        const rootAngle = Math.atan2(base[1]-joint[1], base[0]-joint[0]);
+        const bend = (tipAngle + rootAngle) * .5;
+        const r = (thumb ? 17.5 : name === "pinky" ? 11.6 : 14) + force;
+        const offset = (p, angle, dist, side) => add(p, [
+          Math.cos(angle)*dist - Math.sin(angle)*side,
+          Math.sin(angle)*dist + Math.cos(angle)*side
+        ]);
+        const tip = (d,w) => offset(pad,tipAngle,d*r,w*r);
+        const side = sign => {
+          // A common tangent at the knuckle keeps both contours rounded.
+          const hinge = offset(joint,bend,0,(thumb ? 23 : r+2)*sign);
+          const root = offset(base,rootAngle,0,(thumb ? 29 : r+6)*sign);
+          const length = Math.hypot(joint[0]-pad[0],joint[1]-pad[1]);
+          const inner = sign * (rootAngle-tipAngle) > 0;
+          const radius = inner ? 9 : 19;
+          return [tip(0,sign), offset(pad,tipAngle,length*.48,r*sign), offset(hinge,bend,-radius,0), hinge,
+                  offset(hinge,bend,radius,0), offset(root,rootAngle,-35,0), root];
+        };
+        const left = side(1), right = side(-1).reverse();
+        skin.setAttribute("d", "M" + left[0] + " C" + left.slice(1).join(" ") +
+          " L" + right[0] + " C" + right.slice(1).join(" ") +
+          " C" + tip(-.65,-1) + " " + tip(-1,-.60) + " " + tip(-1,0) +
+          " C" + tip(-1,.60) + " " + tip(-.65,1) + " " + left[0] + " Z");
+        skin.setAttribute("stroke-opacity", .36 + .63*force);
+        if (svg.dataset.demo === "anchors") shape.setAttribute("opacity", .56 + .44*force);
+        const orient = (p,a) => "translate(" + p + ") rotate(" + (a*180/Math.PI-90) + ")";
+        crease.setAttribute("transform", orient(joint,bend));
+        nail.setAttribute("transform", orient(pad,tipAngle) + (thumb ? " scale(1.15 1)" : " scale(.87 .81)"));
+        contact.setAttribute("cx",pad[0]);
+        contact.setAttribute("cy",pad[1]);
+        contact.setAttribute("opacity",force);
+      };
+    }
+
+    function movement(svg, caps, mode) {
+      const centre = mode === "centre", setup = mode === "anchors";
+      // Chords use the layout being explained in each chapter.
+      const beats = {
+        centre: ["RG","RT","FT","FG"],
+        anchors: ["Z","D","R","T"],
+        edge: ["WA","WD","SD","SA"],
+        esdf: ["ES","EF","DF","DS"],
+        typing: Object.keys(caps)
+      }[mode];
+      const digits = [];
+      function digit(name, color, keys, home, x, y) {
+        digits.push({draw:finger(svg,name,color), keys, home, base:[x,y]});
+      }
+      if (centre || setup) {
+        if (setup) {
+          digit("pinky","gold","ZX","Z",166,278);
+          digit("ring","blue","WED","D",220,257);
+        }
+        digit("middle","green","RF","R",268,247);
+        digit("index","red","TG","T",331,246);
+      }
+      return (time, still) => {
+        // Begin a column to the left over E and F before settling onto R and G.
+        const arrival = centre && !still ? ease(700,1500,time) : 1;
+        const landing = centre && !still ? ease(1500,1630,time) : 1;
+        const t = centre ? Math.max(0,time-1630) : time;
+        const {from,to,progress,pressure} = beat(beats,t,mode === "typing" ? 390 : setup ? 1900 : 1260);
+        const moving = progress === 1 ? to : from;
+        const shift = centre ? (caps.R.point[0]-caps.T.point[0]) * (1-arrival) : 0;
+        // The resting joints make room for the pinky as it tucks in over X.
+        const tuck = from === "X" ? 1-progress : to === "X" ? progress : 0;
+        for (const [k,cap] of Object.entries(caps)) {
+          const held = from.includes(k) && to.includes(k);
+          cap.press((held ? 1 : moving.includes(k) ? pressure : 0) * landing);
+        }
+        for (const {draw,keys,home,base} of digits) {
+          const pick = chord => [...chord].find(k => keys.includes(k));
+          const a = pick(from), b = pick(to);
+          const force = (a && a === b ? 1 : pick(moving) ? pressure : 0) * landing;
+          const p = mix(caps[a || home].point, caps[b || home].point, progress);
+          const lift = a !== b && !setup ? 9 * Math.sin(Math.PI * progress) : 0;
+          const pad = add(p,[shift,-lift - 8*Math.sin(Math.PI*arrival)]);
+          const root = add(base,[shift,0]);
+          const bend = home === "R" ? -12+4*tuck : home === "D" ? -6+8*tuck : -6;
+          const pivot = add(mix(pad,root,.4),[bend, -lift*.45]);
+          draw(pad,pivot,root,force);
+        }
+      };
+    }
+
+    function thumbDemo(svg, caps, mode) {
+      const draw = finger(svg, "thumb", "purple");
+      // Pad-to-IP offsets and base positions adapted from the filmed poses
+      // used by the interactive hand. V and B fold back over the palm.
+      const poses = {
+        V:     [ 60,14,394,292], B: [54,17,425,294], N: [45,23,455,300],
+        M:     [ 18,50,465,314], ",":[-9,47,470,314], Space:[47,10,454,339]
+      };
+      if (mode === "jump") {
+        return (time, still) => {
+          // One quiet press every few seconds; the thumb barely leaves the bar.
+          const t = time % 3600;
+          const down = still ? 0 : ease(900,1080,t) - ease(1500,1720,t);
+          const up = still ? 0 : ease(640,900,t) - ease(900,1080,t);
+          caps.Space.press(down);
+          const pad = add(caps.Space.point,[-25,-5*up]);
+          draw(pad,[302,261-2*up],[222,286],down);
+        };
+      }
+      const sequence = ["N","M",",","Space","V","B"];
+      const readout = svg.querySelector(".dk-details");
+      const labels = {};
+      for (const k of sequence) {
+        const code = k === "," ? "Comma" : k === "Space" ? k : "Key"+k;
+        const key = document.querySelector('#keyboardContainer [data-key="' + code + '"]');
+        labels[k] = {code, action:key.querySelector(".rk-act").textContent, role:key.querySelector(".rk-sub").textContent};
+      }
+      // A single, legal diagonal stays held throughout the weapon change.
+      if (mode === "thumb") {
+        const held = svgNode(svg,"g",{mask:"url(#dk-hold-mask)"});
+        caps.R.press(1);
+        caps.T.press(1);
+        finger(held,"middle","green")(caps.R.point,[244,142],[268,247],1);
+        finger(held,"index","red")(caps.T.point,[306,142],[331,246],1);
+      }
+      let shown, previous;
+      return time => {
+        const {from,to,progress,pressure} = beat(sequence,time,1330);
+        const current = progress >= .5 ? to : from;
+        if (previous === current && pressure === 1) return;
+        previous = pressure === 1 ? current : null;
+        for (const k of sequence) caps[k].press(k === current ? pressure : 0);
+        const lift = 12 * Math.sin(Math.PI*progress);
+        const pad = add(mix(caps[from].point,caps[to].point,progress), [0,-lift]);
+        const [dx,dy,x,y] = mix(poses[from],poses[to],progress);
+        draw(pad,add(pad,[dx,dy+.32*lift]),[x,y],pressure);
+
+        if (shown !== current) {
+          shown = current;
+          const {code,action,role} = labels[current];
+          const keyLabel = readout.querySelector(".dk-current");
+          keyLabel.textContent = current.toUpperCase();
+          keyLabel.setAttribute("font-size",current === "Space" ? 11.5 : 17);
+          keyLabel.setAttribute("y",current === "Space" ? 27 : 29);
+          readout.querySelector(".dk-weapon-label").textContent = action;
+          readout.querySelector(".dk-weapon-role").textContent = role.toUpperCase();
+          readout.querySelector(".dk-equipment").setAttribute("href","#dk-icon-"+code);
+        }
+        readout.setAttribute("opacity",1 - .86*Math.sin(Math.PI*progress)**2);
+      };
+    }
+
+    function reachDemo(svg,caps) {
+      const routes = ["A1","W2","D3"].map(([start,end]) => {
+        const group = svgNode(svg,"g",{"data-route":start+end, fill:"none",stroke:"#ffc164","stroke-linecap":"round"});
+        const guide = svgNode(group,"path",{"stroke-width":1.6,"marker-end":"url(#dk-tip)"});
+        const trail = svgNode(group,"path",{"stroke-width":3});
+        const pad = svgNode(group,"circle",{r:3.4,fill:"#ffc164"});
+        let previous;
+        return (active, phase, still) => {
+          const away = ease(.21,.43,phase) - ease(.73,.95,phase);
+          const home = ease(0,.05,phase) - ease(.15,.21,phase);
+          const press = ease(.43,.49,phase) - ease(.67,.73,phase);
+          const pose = still ? "still" : active ? [away,home,press].join() : "off";
+          if (pose === previous) return;
+          previous = pose;
+          caps[start].press(active ? home : 0);
+          caps[end].press(active ? press : 0);
+          // Both ends follow the exact key-face centres, even during travel.
+          // They clear both legends: from the top of the letter key to just under the number.
+          const a = add(caps[start].point,[start === "W" ? 4 : 8,-16]), b = add(caps[end].point,[2,15]);
+          const c = add(mix(a,b,.5),[start === "W" ? 5 : 17,-4]);
+          guide.setAttribute("d","M"+a+" Q"+c+" "+b);
+          group.setAttribute("opacity",still || active ? 1 : .42);
+          // The arrowhead stays on the number. Only the contact travels.
+          const t = active ? away : 0;
+          const p = mix(a,c,t), tip = mix(p,mix(c,b,t),t);
+          pad.setAttribute("cx",tip[0]);
+          pad.setAttribute("cy",tip[1]);
+          pad.setAttribute("r",3.3 - 1.4*t);
+          trail.setAttribute("opacity",t > 0 ? .9 : 0);
+          trail.setAttribute("d","M"+a+" Q"+p+" "+tip);
+        };
+      });
+      return (time,still) => {
+        const t = time/1820;
+        routes.forEach((draw,i) => draw(!still && Math.floor(t)%3 === i,t%1,still));
+      };
+    }
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const demos = new Map();
+    const playing = new Set();
+    let frame;
+    function tick(now) {
+      for (const demo of playing) {
+        if (demo.start === null) demo.start = now;
+        demo.draw(Math.max(0,now-demo.start-demo.delay),false);
+      }
+      frame = playing.size ? requestAnimationFrame(tick) : null;
+    }
+    function sync(svg) {
+      const demo = demos.get(svg);
+      if (!demo) return;
+      if (!reduced.matches && svg.classList.contains("in-view") && !document.hidden) {
+        if (!playing.has(demo)) {
+          demo.start = null;
+          playing.add(demo);
+          if (!frame) frame = requestAnimationFrame(tick);
+        }
+      } else {
+        playing.delete(demo);
+        demo.draw(0,true);
+      }
+    }
+    const diagrams = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (demos.has(entry.target) && entry.isIntersecting && entry.intersectionRatio < .25) continue;
+        entry.target.classList.toggle("in-view", entry.isIntersecting);
+        sync(entry.target);
+      }
+    },{threshold:[0,.25]});
+    document.querySelectorAll(".kbd-svg, .wheel-svg").forEach(async svg => {
+      const mode = svg.dataset.demo;
+      if (mode) {
+        const legends = mode === "jump" && svgNode(svg,"g",{"aria-hidden":"true"});
+        const caps = svg.dataset.keys ? await layoutCaps(svg) : capMap(svg,legends);
+        const render = mode === "reach" ? reachDemo :
+          ["thumb","weapons","jump"].includes(mode) ? thumbDemo : movement;
+        const draw = render(svg,caps,mode);
+        if (legends) svg.append(legends);
+        // Let the slide reveal before the first release. Centre has its own lead-in.
+        const delay = svg.closest(".slide") && mode !== "centre" ? 640 : 0;
+        demos.set(svg,{draw,start:null,delay});
+        draw(0,true);
+      }
+      diagrams.observe(svg);
+    });
+    const refresh = () => demos.forEach((_,svg) => sync(svg));
+    reduced.addEventListener("change",refresh);
+    document.addEventListener("visibilitychange",refresh);
+  })();
+</script>
+</body>
+</html>

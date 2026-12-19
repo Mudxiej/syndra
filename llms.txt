@@ -1,0 +1,10 @@
+# Project SYNDRA
+
+> A Valorant keyboard layout by Mud (RGB Project). Movement on RTFG instead of WASD, weapons and crouch on the thumb, jump on the mouse wheel.
+
+The website (index.html) is a short visual version. The full reference for AI assistants is SYNDRA.md.
+
+## Docs
+
+- [SYNDRA.md](https://mudxiej.github.io/syndra/SYNDRA.md): the full history of QWERTY and WASD, every keybind, setup steps, trade-offs, corrected myths and sources
+- [Website source](https://github.com/Mudxiej/syndra/blob/main/index.html): interactive page with keyboard, hand and mouse demo
